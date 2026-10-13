@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ashanti Cocroft - Software Engineer</title>
+<meta name="description" content="Software engineer in Mississippi. I build web apps with React, Node.js, Python and AWS, and I support production systems. Open to entry-level roles.">
+<meta property="og:title" content="Ashanti Cocroft - Software Engineer">
+<meta property="og:description" content="I build web apps and keep production systems running. Open to entry-level software and systems roles anywhere in the US.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F3A5F'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Bricolage";
+    src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Literata";
+    src: url("fonts/literata.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #F3F6FA;
+    --ink: #0E1A2B;
+    --muted: #4E5D75;
+    --line: #CBD5E1;
+    --link: #1F3A5F;
+    --btn-bg: #1F3A5F;
+    --btn-fg: #FFFFFF;
+    --live-bg: #DDF3E8;  --live-fg: #0B6B41;
+    --wip-bg: #FBEFD2;   --wip-fg: #7A4F00;
+    --done-bg: #E3EAF4;  --done-fg: #1F3A5F;
+    --display: "Bricolage", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --text: "Literata", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0B1424;
+      --ink: #E8EEF7;
+      --muted: #9FB0C8;
+      --line: #24344D;
+      --link: #9CC0F0;
+      --btn-bg: #9CC0F0;
+      --btn-fg: #0B1424;
+      --live-bg: #0F3A28;  --live-fg: #7FE0AE;
+      --wip-bg: #3D2E0A;   --wip-fg: #F2C66D;
+      --done-bg: #1A2B47;  --done-fg: #A9C6F2;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 70rem; margin: 0 auto; padding-inline: max(1rem, 4vw); }
+
+  a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  .skip { position: absolute; left: -999px; top: 0; background: var(--paper); color: var(--ink); padding: 0.5rem 0.75rem; z-index: 10; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  /* top navigation */
+  .top nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding-block: 1.25rem; }
+  .top nav a { font-family: var(--display); font-weight: 500; font-size: 0.9688rem; color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* hero */
+  .hero { padding-block: clamp(2rem, 7vw, 5rem) clamp(2.5rem, 7vw, 4.5rem); }
+  .name {
+    margin: 0 0 1.5rem;
+    font-family: var(--display);
+    font-weight: 800;
+    font-stretch: 100%;
+    font-size: clamp(3.6rem, 14vw, 8.25rem);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+  }
+  .name span { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .name span { animation: settle 1.1s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+    .name span + span { animation-delay: 0.12s; }
+  }
+  @keyframes settle {
+    from { font-stretch: 75%; font-weight: 300; opacity: 0; }
+    to   { font-stretch: 100%; font-weight: 800; opacity: 1; }
+  }
+  .lead {
+    margin: 0 0 1rem;
+    max-width: 24ch;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .intro { margin: 0 0 1.5rem; max-width: 60ch; }
+  .status { margin: 0 0 1.75rem; max-width: 62ch; }
+  .status .chip { margin-right: 0.6rem; vertical-align: 0.08em; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; margin: 0; font-family: var(--display); font-weight: 600; }
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    border-radius: 0.4rem;
+    text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:focus-visible { outline-color: var(--ink); }
+
+  /* status chips: colour carries the project's real state */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.18rem 0.7rem 0.2rem;
+    border-radius: 999px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .chip::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+  .chip--live { background: var(--live-bg); color: var(--live-fg); }
+  .chip--wip  { background: var(--wip-bg);  color: var(--wip-fg); }
+  .chip--done { background: var(--done-bg); color: var(--done-fg); }
+
+  /* sections: heading in a left rail, content on the right */
+  .section {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 1rem 2rem;
+    padding-block: 2.5rem 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .section > h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .row + .row { margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+  .row-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.9rem; font-family: var(--display); font-size: 0.9688rem; color: var(--muted); }
+  .row h3 {
+    margin: 0.6rem 0 0.5rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .row p { margin: 0 0 0.5rem; max-width: 66ch; }
+  .row ul { margin: 0.75rem 0 0; padding-left: 1.1rem; max-width: 68ch; }
+  .row li { margin: 0.4rem 0; }
+  .row .org { color: var(--muted); }
+  .row .stack { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.9688rem; }
+  .row .stack + .stack { margin-top: 0.35rem; }
+  .row .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.9rem 0 0; font-family: var(--display); font-weight: 600; }
+
+  dl.skills { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 0.7rem 1.5rem; margin: 0; }
+  dl.skills dt { font-family: var(--display); font-weight: 600; }
+  dl.skills dd { margin: 0; max-width: 66ch; }
+
+  .contact-list { margin: 0.75rem 0 0; padding: 0; list-style: none; font-family: var(--display); font-weight: 500; }
+  .contact-list li { margin: 0.35rem 0; }
+  .contact-list span { display: inline-block; min-width: 6.5rem; color: var(--muted); font-weight: 400; }
+
+  footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 52rem) {
+    .section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 2rem 2.25rem; }
+    dl.skills { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+    dl.skills dd { margin-bottom: 0.75rem; }
+    .top nav { justify-content: flex-start; }
+  }
+  @media (max-width: 30rem) {
+    .actions .btn { flex-basis: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="name">
+    <h1 class="name" id="name"><span>Ashanti</span><span>Cocroft</span></h1>
+    <p class="lead">I build web apps and keep production systems running.</p>
+    <p class="intro">I graduated from Mississippi State University with a degree in Software Engineering. I built an online store that takes real orders, and I support the network and systems at a school district.</p>
+    <p class="status"><span class="chip chip--live">Open to work</span> <span>Entry-level software and systems roles anywhere in the US. I'm willing to relocate.</span></p>
+    <p class="actions">
+      <a class="btn" href="Ashanti_Cocroft_Resume.pdf">Download resume (PDF)</a>
+      <a href="https://github.com/AshantiC22">GitHub</a>
+      <a href="https://www.linkedin.com/in/ashanticocroft">LinkedIn</a>
+      <a href="mailto:ashanticocroft23@gmail.com">Email me</a>
+    </p>
+  </section>
+
+  <div class="wrap">
+
+    <section class="section" id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects">Projects</h2>
+      <div>
+
+        <article class="row">
+          <div class="row-meta"><span class="chip chip--live">Live in production</span><span>2026</span></div>
+          <h3>Villain Culture</h3>
+          <p>An online store with a React front end and a serverless AWS backend. It processes real customer orders.</p>
+          <ul>
+            <li>Wrote 8 REST API functions in Node.js for payments, inventory, orders, email and waitlist management, with error handling and CloudWatch logging to trace production issues.</li>
+            <li>Built admin tools for real-time inventory: stock tracking, low-stock alerts and inline editing.</li>
+            <li>Set up a GitHub Actions pipeline that deploys each change in under 2 minutes, and improved performance with lazy loading, code splitting and caching, including a 90% reduction in video asset size.</li>
+            <li>Integrated Stripe payments so card data never touches the server, in line with PCI DSS requirements.</li>
+          </ul>
+          <p class="stack">Built with React, Node.js, AWS Lambda, API Gateway, DynamoDB, Stripe and GitHub Actions.</p>
+          <p class="links">
+            <a href="https://vllnculture.com">Visit vllnculture.com</a>
+            <a href="https://github.com/AshantiC22/villain-society">Read the code</a>
+          </p>
+        </article>
+
+        <article class="row">
+          <div class="row-meta"><span class="chip chip--wip">In progress</span><span>2026</span></div>
+          <h3>Same-Day Home Premiere</h3>
+          <p>A pay-per-view platform that unlocks a movie for paying home viewers at its premiere time. I'm building the database first, then the API.</p>
+          <ul>
+            <li>Wrote the requirements and a technical design: a nine-table PostgreSQL data model, a REST API and a server-side access check.</li>
+            <li>Set up PostgreSQL 16 in Docker, wrote SQL tables with keys, CHECK rules and indexes, and built six SQLAlchemy models.</li>
+            <li>A partial unique index stops a viewer from buying the same premiere twice, and Alembic migrations track every schema change.</li>
+            <li>A re-runnable seed script creates premieres in four states: scheduled, live, ended and cancelled.</li>
+            <li>Six pytest tests run against a separate test database and prove it rejects negative prices, invalid statuses and duplicate purchases.</li>
+          </ul>
+          <p class="stack">Built with PostgreSQL 16, Docker, Python, SQLAlchemy, Alembic and pytest.</p>
+          <p class="stack">Next: FastAPI for accounts and the movie catalog, then Stripe payments and the premiere countdown.</p>
+          <p class="links">
+            <a href="https://github.com/AshantiC22/same-day-home-premiere">Read the code</a>
+          </p>
+        </article>
+
+        <article class="row">
+          <div class="row-meta"><span class="chip chip--done">Delivered for a client</span><span>2026</span></div>
+          <h3>Garner Lumley Electric Supply</h3>
+          <p>A production website for a commercial client, built with HTML and CSS. I also resolved domain, DNS and hosting configuration problems across platforms.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="h-experience">
+      <h2 id="h-experience">Experience</h2>
+      <div>
+
+        <article class="row">
+          <div class="row-meta"><span>2025 to now</span></div>
+          <h3>Systems and Network Administrator Intern</h3>
+          <p class="org">Lamar County School District, Lamar County, MS</p>
+          <ul>
+            <li>Support IT operations in a live production environment: TCP/IP networking, DHCP, DNS and firewall management.</li>
+            <li>Troubleshoot hardware, software and connectivity issues, track each one in a ticketing system, document every resolution and write scripts to automate repetitive tasks.</li>
+            <li>Explain solutions in plain language to non-technical staff and follow up until each issue is resolved.</li>
+          </ul>
+        </article>
+
+        <article class="row">
+          <div class="row-meta"><span>Aug 2026 to now</span></div>
+          <h3>Operator Technician</h3>
+          <p class="org">Linde PG Technologies (GE Aerospace JV), Ellisville, MS</p>
+          <ul>
+            <li>Complete production and quality documentation accurately and escalate non-conformances through proper reporting.</li>
+            <li>Inspect aerospace parts against engineering standards, Product Manufacturing Instructions and Job Safety Analyses.</li>
+          </ul>
+        </article>
+
+        <article class="row">
+          <div class="row-meta"><span>December 2025</span></div>
+          <h3>Bachelor of Science in Software Engineering</h3>
+          <p class="org">Mississippi State University, Starkville, MS</p>
+          <p>Coursework: Operating Systems, Computer Networks, Databases, Software Design, Data Structures and Algorithms.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd>JavaScript (ES6+), Python, SQL, HTML5, CSS3</dd>
+        <dt>Web and data</dt>
+        <dd>Node.js, React, React Router, Tailwind CSS, Vite, REST API design, PostgreSQL, SQLAlchemy, Alembic, DynamoDB</dd>
+        <dt>Cloud and DevOps</dt>
+        <dd>AWS (Lambda, API Gateway, S3, CloudFront, DynamoDB, IAM, CloudWatch, Route 53), Docker, Git, GitHub Actions, CI/CD</dd>
+        <dt>Testing and debugging</dt>
+        <dd>pytest, debugging, CloudWatch logging</dd>
+        <dt>Systems and networking</dt>
+        <dd>TCP/IP, DHCP, DNS, firewall management, ticketing systems, scripting</dd>
+        <dt>AI tools</dt>
+        <dd>Claude, GitHub Copilot</dd>
+        <dt>Learning now</dt>
+        <dd>FastAPI, Linux command line</dd>
+      </dl>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Contact</h2>
+      <div>
+        <p style="margin:0;max-width:60ch">I'm looking for an entry-level software or systems role. Email is the fastest way to reach me.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:ashanticocroft23@gmail.com">ashanticocroft23@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ashanticocroft">linkedin.com/in/ashanticocroft</a></li>
+          <li><span>GitHub</span><a href="https://github.com/AshantiC22">github.com/AshantiC22</a></li>
+          <li><span>Resume</span><a href="Ashanti_Cocroft_Resume.pdf">Download the PDF</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Ashanti Cocroft</div>
+</footer>
+</body>
+</html>
