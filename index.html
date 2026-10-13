@@ -10,6 +10,24 @@
 <meta property="og:description" content="I build web apps and keep production systems running. Open to entry-level software and systems roles anywhere in the US.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F3A5F'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EAC%3C/text%3E%3C/svg%3E">
+<script>
+/* Decide before first paint whether to show the intro. It plays once per browser
+   session, never for reduced-motion users, never when the link points at a section. */
+(function () {
+  try {
+    var seen = false;
+    try { seen = sessionStorage.getItem('ac-intro') === '1'; } catch (e) {}
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!seen && !reduce && !location.hash) {
+      document.documentElement.classList.add('intro');
+      /* Failsafe: if the intro script never starts, remove the overlay so the site is never stuck. */
+      setTimeout(function () {
+        if (!window.__introReady) document.documentElement.classList.remove('intro');
+      }, 3000);
+    }
+  } catch (e) {}
+})();
+</script>
 <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face {
@@ -197,9 +215,147 @@
   @media (max-width: 30rem) {
     .actions .btn { flex-basis: 100%; text-align: center; }
   }
+
+  /* ---------- intro: console-style boot sequence (only runs when html.intro is set) ---------- */
+  #boot { display: none; }
+  html.intro { overflow: hidden; }
+  html.intro #boot {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: radial-gradient(ellipse at 50% 40%, #11294a 0%, #070f1d 58%, #03070d 100%);
+    color: #E8EEF7;
+    font-family: var(--display);
+    transition: opacity 0.7s ease;
+  }
+  #boot::before, #boot::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  #boot::before { background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px); }
+  #boot::after  { background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.6) 100%); }
+
+  .boot-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: min(92vw, 28rem);
+    text-align: center;
+  }
+  .boot-inner canvas {
+    width: min(58vw, 17rem);
+    aspect-ratio: 1;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1s ease, transform 1.3s cubic-bezier(0.16, 0.8, 0.24, 1);
+  }
+  #boot.s1 canvas { opacity: 1; transform: none; }
+
+  .boot-name {
+    margin: 0;
+    padding-left: 0.22em;
+    font-weight: 800;
+    font-size: clamp(1.4rem, 6vw, 2.1rem);
+    letter-spacing: 0.45em;
+    opacity: 0;
+    transition: opacity 1s ease, letter-spacing 1.8s cubic-bezier(0.16, 0.8, 0.24, 1);
+  }
+  #boot.s2 .boot-name { opacity: 1; letter-spacing: 0.22em; }
+  .boot-sub {
+    margin: -0.5rem 0 0;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+    text-transform: uppercase;
+    color: #9FB0C8;
+    opacity: 0;
+    transition: opacity 1s ease 0.3s;
+  }
+  #boot.s2 .boot-sub { opacity: 1; }
+
+  .boot-log {
+    width: 100%;
+    max-width: 21rem;
+    min-height: 4.4rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    font: 500 0.78rem/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.08em;
+    color: #9CC0F0;
+  }
+  .boot-log li { display: flex; align-items: baseline; opacity: 0; transition: opacity 0.25s ease; }
+  .boot-log li.on { opacity: 1; }
+  .boot-log i { flex: 1; margin: 0 0.6em; border-bottom: 1px dotted rgba(156,192,240,0.35); }
+  .boot-log b { font-weight: 600; color: #7FE0AE; opacity: 0; }
+  .boot-log li.ok b { opacity: 1; }
+
+  .boot-bar { width: 100%; max-width: 21rem; height: 2px; background: rgba(156,192,240,0.18); }
+  .boot-bar span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #5B8DEF, #9CC0F0); transition: width 2.2s cubic-bezier(0.3, 0.6, 0.4, 1); }
+  #boot.go .boot-bar span { width: 100%; }
+
+  .boot-prompt {
+    margin: 0.4rem 0 0;
+    min-height: 1.3rem;
+    padding-left: 0.35em;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    color: #F2C66D;
+    opacity: 0;
+  }
+  #boot.ready .boot-prompt { opacity: 1; animation: boot-blink 1.4s ease-in-out infinite; }
+  @keyframes boot-blink { 50% { opacity: 0.3; } }
+
+  .boot-ctl {
+    position: absolute;
+    z-index: 2;
+    top: max(0.8rem, env(safe-area-inset-top));
+    right: max(0.8rem, env(safe-area-inset-right));
+    display: flex;
+    gap: 0.5rem;
+  }
+  .boot-ctl button {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.85rem;
+    font: 600 0.8rem var(--display);
+    letter-spacing: 0.08em;
+    color: #E8EEF7;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(156,192,240,0.4);
+    border-radius: 0.4rem;
+    cursor: pointer;
+  }
+  .boot-ctl button:hover { background: rgba(255,255,255,0.14); }
+  .boot-ctl button:focus-visible { outline: 3px solid #F2C66D; outline-offset: 2px; }
+
+  #boot.leaving { opacity: 0; pointer-events: none; }
+  #boot.leaving canvas { transform: scale(1.7); opacity: 0; transition: transform 0.7s ease-in, opacity 0.7s ease-in; }
 </style>
 </head>
 <body>
+<div id="boot" role="dialog" aria-modal="true" aria-label="Intro">
+  <div class="boot-ctl">
+    <button type="button" id="boot-sound" aria-pressed="true">Sound: on</button>
+    <button type="button" id="boot-skip">Skip intro</button>
+  </div>
+  <div class="boot-inner">
+    <canvas id="boot-canvas" aria-hidden="true"></canvas>
+    <p class="boot-name">ASHANTI COCROFT</p>
+    <p class="boot-sub">Software Engineer</p>
+    <ul class="boot-log" aria-hidden="true">
+      <li><span>LOADING PROJECTS</span><i></i><b>OK</b></li>
+      <li><span>LOADING EXPERIENCE</span><i></i><b>OK</b></li>
+      <li><span>CHECKING SKILLS</span><i></i><b>OK</b></li>
+    </ul>
+    <div class="boot-bar" aria-hidden="true"><span></span></div>
+    <p class="boot-prompt" aria-live="polite"></p>
+  </div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top wrap">
@@ -262,6 +418,7 @@
           <p class="stack">Built with PostgreSQL 16, Docker, Python, SQLAlchemy, Alembic and pytest.</p>
           <p class="stack">Next: FastAPI for accounts and the movie catalog, then Stripe payments and the premiere countdown.</p>
           <p class="links">
+            <a href="https://github.com/AshantiC22/same-day-home-premiere/tree/main/docs">Read the design docs</a>
             <a href="https://github.com/AshantiC22/same-day-home-premiere">Read the code</a>
           </p>
         </article>
@@ -349,5 +506,171 @@
 <footer>
   <div class="wrap">&copy; 2026 Ashanti Cocroft</div>
 </footer>
+<script>
+/* Intro sequence. The site underneath is real HTML that is always present; this only draws on top of it. */
+(function () {
+  window.__introReady = true;
+  var root = document.documentElement;
+  var boot = document.getElementById('boot');
+  if (!boot || !root.classList.contains('intro')) return;
+
+  var state = 'booting';            /* booting -> ready -> leaving -> done */
+  var timers = [], raf = 0, sound = true;
+  var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  var promptEl = boot.querySelector('.boot-prompt');
+  var lines = boot.querySelectorAll('.boot-log li');
+  var behind = [].filter.call(document.body.children, function (el) {
+    return el !== boot && el.tagName !== 'SCRIPT';
+  });
+  behind.forEach(function (el) { el.setAttribute('inert', ''); });
+
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function clearAll() { timers.forEach(clearTimeout); timers = []; }
+
+  /* ----- timeline ----- */
+  at(80,   function () { boot.classList.add('s1'); });
+  at(700,  function () { boot.classList.add('s2'); });
+  at(1200, function () { boot.classList.add('go'); });
+  [1300, 1800, 2300].forEach(function (ms, i) {
+    at(ms,       function () { lines[i].classList.add('on'); });
+    at(ms + 380, function () { lines[i].classList.add('ok'); });
+  });
+  at(3500, ready);
+
+  function ready() {
+    if (state !== 'booting') return;
+    state = 'ready';
+    promptEl.textContent = coarse ? 'TAP TO START' : 'PRESS ANY KEY';
+    boot.classList.add('s1', 's2', 'go', 'ready');
+    for (var i = 0; i < lines.length; i++) lines[i].classList.add('on', 'ok');
+    at(7000, function () { leave(false); });      /* nobody is ever stuck here */
+  }
+
+  function start() {
+    if (state === 'booting') { clearAll(); ready(); return; }   /* first press fast-forwards */
+    if (state === 'ready') leave(true);
+  }
+
+  function leave(withSound) {
+    if (state === 'leaving' || state === 'done') return;
+    state = 'leaving';
+    clearAll();
+    if (withSound && sound) chime();
+    boot.classList.add('leaving');
+    at(750, finish);
+  }
+
+  function finish() {
+    if (state === 'done') return;
+    state = 'done';
+    clearAll();
+    cancelAnimationFrame(raf);
+    root.classList.remove('intro');
+    behind.forEach(function (el) { el.removeAttribute('inert'); });
+    try { sessionStorage.setItem('ac-intro', '1'); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+
+  /* ----- input ----- */
+  boot.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('button')) return;
+    start();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (state === 'done') return;
+    if (e.key === 'Escape') { finish(); return; }
+    if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].indexOf(e.key) > -1) return;
+    if (e.target.closest && e.target.closest('button')) return;
+    start();
+  });
+  document.getElementById('boot-skip').addEventListener('click', function () { finish(); });
+  var soundBtn = document.getElementById('boot-sound');
+  soundBtn.addEventListener('click', function () {
+    sound = !sound;
+    soundBtn.setAttribute('aria-pressed', String(sound));
+    soundBtn.textContent = sound ? 'Sound: on' : 'Sound: off';
+  });
+
+  /* ----- chime: an original synthesized chord, played only after the visitor's own key press or tap ----- */
+  function chime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var t0 = ctx.currentTime + 0.03;
+      var master = ctx.createGain();
+      master.gain.value = 0.07;
+      master.connect(ctx.destination);
+      [[146.83, 0], [220.0, 0.12], [369.99, 0.26], [554.37, 0.4], [739.99, 0.55], [1174.66, 0.75]].forEach(function (n) {
+        [-5, 5].forEach(function (cents) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = n[0] < 300 ? 'triangle' : 'sine';
+          o.frequency.value = n[0];
+          o.detune.value = cents;
+          var s = t0 + n[1];
+          g.gain.setValueAtTime(0.0001, s);
+          g.gain.linearRampToValueAtTime(0.5, s + 0.5);
+          g.gain.exponentialRampToValueAtTime(0.0001, s + 2.6);
+          o.connect(g); g.connect(master);
+          o.start(s); o.stop(s + 2.8);
+        });
+      });
+      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 4200);
+    } catch (e) {}
+  }
+
+  /* ----- the shape: two nested wireframe octahedra and a tilted ring, drawn by hand on a canvas ----- */
+  var cv = document.getElementById('boot-canvas');
+  var cx = cv.getContext('2d');
+  var V = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]], E = [];
+  for (var a = 0; a < 6; a++) for (var b = a + 1; b < 6; b++) if (!(a % 2 === 0 && b === a + 1)) E.push([a, b]);
+  var ring = [];
+  for (var k = 0; k < 64; k++) { var th = k / 64 * Math.PI * 2; ring.push([Math.cos(th) * 1.5, 0, Math.sin(th) * 1.5]); }
+
+  function size() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(cv.clientWidth * d);
+    cv.height = Math.round(cv.clientHeight * d);
+    cx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size();
+  window.addEventListener('resize', size);
+
+  function xf(p, ax, ay, s) {
+    var x = p[0] * s, y = p[1] * s, z = p[2] * s, c, n;
+    c = Math.cos(ay); n = Math.sin(ay); var x1 = x * c + z * n, z1 = -x * n + z * c;
+    c = Math.cos(ax); n = Math.sin(ax); var y1 = y * c - z1 * n, z2 = y * n + z1 * c;
+    return [x1, y1, z2];
+  }
+  function proj(p, w) { var f = w * 0.3 / (1 - p[2] / 4.2); return [w / 2 + p[0] * f, w / 2 + p[1] * f, p[2]]; }
+
+  function shape(t, ax, ay, s, alpha) {
+    var w = cv.clientWidth, P = V.map(function (v) { return proj(xf(v, ax, ay, s), w); });
+    cx.lineWidth = 1.4;
+    E.forEach(function (e) {
+      var z = (P[e[0]][2] + P[e[1]][2]) / 2, al = alpha * (0.45 + 0.4 * (z + 1) / 2);
+      cx.strokeStyle = 'rgba(156,192,240,' + al.toFixed(3) + ')';
+      cx.beginPath(); cx.moveTo(P[e[0]][0], P[e[0]][1]); cx.lineTo(P[e[1]][0], P[e[1]][1]); cx.stroke();
+    });
+    cx.fillStyle = 'rgba(242,198,109,' + alpha + ')';
+    P.forEach(function (p) { cx.beginPath(); cx.arc(p[0], p[1], 2.2, 0, 6.2832); cx.fill(); });
+  }
+
+  function frame(ms) {
+    var w = cv.clientWidth;
+    cx.clearRect(0, 0, w, cv.clientHeight);
+    cx.shadowColor = '#5B8DEF'; cx.shadowBlur = 12;
+    var t = ms / 1000;
+    cx.strokeStyle = 'rgba(156,192,240,0.22)'; cx.lineWidth = 1; cx.setLineDash([2, 5]);
+    cx.beginPath();
+    ring.forEach(function (p, i) { var q = proj(xf(p, 1.1, t * 0.35, 1), w); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); });
+    cx.closePath(); cx.stroke(); cx.setLineDash([]);
+    shape(t, t * 0.55, t * 0.85, 1.0, 0.95);
+    shape(t, -t * 0.7, -t * 1.1, 0.5, 0.8);
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
