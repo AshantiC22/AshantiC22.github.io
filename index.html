@@ -3,392 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#160c3a">
 <title>Ashanti Cocroft - Software Engineer</title>
 <meta name="description" content="Software engineer in Mississippi. I build web apps with React, Node.js, Python and AWS, and I support production systems. Open to entry-level roles.">
 <meta property="og:title" content="Ashanti Cocroft - Software Engineer">
 <meta property="og:description" content="I build web apps and keep production systems running. Open to entry-level software and systems roles anywhere in the US.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F3A5F'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EAC%3C/text%3E%3C/svg%3E">
-<script>
-/* Decide before first paint whether to show the intro. It plays once per browser
-   session, never for reduced-motion users, never when the link points at a section. */
-(function () {
-  try {
-    var seen = false;
-    try { seen = sessionStorage.getItem('ac-intro') === '1'; } catch (e) {}
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!seen && !reduce && !location.hash) {
-      document.documentElement.classList.add('intro');
-      /* Failsafe: if the intro script never starts, remove the overlay so the site is never stuck. */
-      setTimeout(function () {
-        if (!window.__introReady) document.documentElement.classList.remove('intro');
-      }, 3000);
-    }
-  } catch (e) {}
-})();
-</script>
-<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d2b9e'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23f6f1e1' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23ffd447'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face {
-    font-family: "Bricolage";
-    src: url("fonts/bricolage-grotesque.woff2") format("woff2");
-    font-weight: 200 800;
-    font-stretch: 75% 100%;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Literata";
-    src: url("fonts/literata.woff2") format("woff2");
-    font-weight: 200 900;
-    font-display: swap;
-  }
+  @font-face { font-family: "Jersey15"; src: url("fonts/jersey-15.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Pixelify"; src: url("fonts/pixelify-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Pixelify"; src: url("fonts/pixelify-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
   :root {
-    --paper: #F3F6FA;
-    --ink: #0E1A2B;
-    --muted: #4E5D75;
-    --line: #CBD5E1;
-    --link: #1F3A5F;
-    --btn-bg: #1F3A5F;
-    --btn-fg: #FFFFFF;
-    --live-bg: #DDF3E8;  --live-fg: #0B6B41;
-    --wip-bg: #FBEFD2;   --wip-fg: #7A4F00;
-    --done-bg: #E3EAF4;  --done-fg: #1F3A5F;
-    --display: "Bricolage", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-    --text: "Literata", Georgia, "Times New Roman", serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0B1424;
-      --ink: #E8EEF7;
-      --muted: #9FB0C8;
-      --line: #24344D;
-      --link: #9CC0F0;
-      --btn-bg: #9CC0F0;
-      --btn-fg: #0B1424;
-      --live-bg: #0F3A28;  --live-fg: #7FE0AE;
-      --wip-bg: #3D2E0A;   --wip-fg: #F2C66D;
-      --done-bg: #1A2B47;  --done-fg: #A9C6F2;
-    }
+    --night: #160c3a;
+    --win-a: #2332b0;
+    --win-b: #141c80;
+    --win-edge: #5b73ff;
+    --cream: #f6f1e1;
+    --muted: #cfcaf5;
+    --gold: #ffd447;
+    --mint: #6bffb0;
+    --cyan: #4fe3ff;
+    --link: #9aeaff;
+    --shadow: #07041a;
+    --display: "Jersey15", "Arial Narrow", Impact, sans-serif;
+    --body: "Pixelify", "Trebuchet MS", system-ui, sans-serif;
+    /* the menu cursor: a stepped, pixel-art triangle */
+    --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cg fill='%23ffd447'%3E%3Crect width='1' height='1'/%3E%3Crect y='1' width='2' height='1'/%3E%3Crect y='2' width='3' height='1'/%3E%3Crect y='3' width='4' height='1'/%3E%3Crect y='4' width='3' height='1'/%3E%3Crect y='5' width='2' height='1'/%3E%3Crect y='6' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 1rem; }
+  html { scroll-padding-top: 4rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--text);
-    font-size: 1.0625rem;
-    line-height: 1.62;
-    -webkit-font-smoothing: antialiased;
+    background: var(--night);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 1.15rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: none;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
   }
-  .wrap { max-width: 70rem; margin: 0 auto; padding-inline: max(1rem, 4vw); }
+  a { color: var(--link); text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+  a:hover { color: var(--gold); }
+  :focus-visible { outline: 4px solid var(--cyan); outline-offset: 3px; }
 
-  a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  .moon { position: absolute; z-index: -1; top: clamp(0.9rem, 4vh, 2rem); right: max(0.9rem, 7vw); width: clamp(3.4rem, 8vw, 6.5rem); height: auto; display: block; }
 
-  .skip { position: absolute; left: -999px; top: 0; background: var(--paper); color: var(--ink); padding: 0.5rem 0.75rem; z-index: 10; }
+  .skip { position: absolute; left: -999px; top: 0; z-index: 50; background: var(--gold); color: #1a1040; padding: 0.6rem 0.9rem; font-family: var(--display); font-size: 1.3rem; }
   .skip:focus { left: 1rem; top: 1rem; }
 
-  /* top navigation */
-  .top nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding-block: 1.25rem; }
-  .top nav a { font-family: var(--display); font-weight: 500; font-size: 0.9688rem; color: var(--muted); text-decoration: none; }
-  .top nav a:hover { color: var(--ink); text-decoration: underline; }
-
-  /* hero */
-  .hero { padding-block: clamp(2rem, 7vw, 5rem) clamp(2.5rem, 7vw, 4.5rem); }
-  .name {
-    margin: 0 0 1.5rem;
-    font-family: var(--display);
-    font-weight: 800;
-    font-stretch: 100%;
-    font-size: clamp(3.6rem, 14vw, 8.25rem);
-    line-height: 0.88;
-    letter-spacing: -0.035em;
-  }
-  .name span { display: block; }
-  @media (prefers-reduced-motion: no-preference) {
-    .name span { animation: settle 1.1s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
-    .name span + span { animation-delay: 0.12s; }
-  }
-  @keyframes settle {
-    from { font-stretch: 75%; font-weight: 300; opacity: 0; }
-    to   { font-stretch: 100%; font-weight: 800; opacity: 1; }
-  }
-  .lead {
-    margin: 0 0 1rem;
-    max-width: 24ch;
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: clamp(1.5rem, 3.6vw, 2.1rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .intro { margin: 0 0 1.5rem; max-width: 60ch; }
-  .status { margin: 0 0 1.75rem; max-width: 62ch; }
-  .status .chip { margin-right: 0.6rem; vertical-align: 0.08em; }
-  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; margin: 0; font-family: var(--display); font-weight: 600; }
-  .btn {
-    display: inline-block;
-    padding: 0.7rem 1.15rem;
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-    border-radius: 0.4rem;
-    text-decoration: none;
-  }
-  .btn:hover { filter: brightness(1.12); }
-  .btn:focus-visible { outline-color: var(--ink); }
-
-  /* status chips: colour carries the project's real state */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.18rem 0.7rem 0.2rem;
-    border-radius: 999px;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 0.875rem;
-    line-height: 1.4;
-    white-space: nowrap;
-  }
-  .chip::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
-  .chip--live { background: var(--live-bg); color: var(--live-fg); }
-  .chip--wip  { background: var(--wip-bg);  color: var(--wip-fg); }
-  .chip--done { background: var(--done-bg); color: var(--done-fg); }
-
-  /* sections: heading in a left rail, content on the right */
-  .section {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 1rem 2rem;
-    padding-block: 2.5rem 3rem;
-    border-top: 1px solid var(--line);
-  }
-  .section > h2 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.5rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .row + .row { margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
-  .row-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.9rem; font-family: var(--display); font-size: 0.9688rem; color: var(--muted); }
-  .row h3 {
-    margin: 0.6rem 0 0.5rem;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.4rem, 3vw, 1.8rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-  .row p { margin: 0 0 0.5rem; max-width: 66ch; }
-  .row ul { margin: 0.75rem 0 0; padding-left: 1.1rem; max-width: 68ch; }
-  .row li { margin: 0.4rem 0; }
-  .row .org { color: var(--muted); }
-  .row .stack { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.9688rem; }
-  .row .stack + .stack { margin-top: 0.35rem; }
-  .row .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.9rem 0 0; font-family: var(--display); font-weight: 600; }
-
-  dl.skills { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 0.7rem 1.5rem; margin: 0; }
-  dl.skills dt { font-family: var(--display); font-weight: 600; }
-  dl.skills dd { margin: 0; max-width: 66ch; }
-
-  .contact-list { margin: 0.75rem 0 0; padding: 0; list-style: none; font-family: var(--display); font-weight: 500; }
-  .contact-list li { margin: 0.35rem 0; }
-  .contact-list span { display: inline-block; min-width: 6.5rem; color: var(--muted); font-weight: 400; }
-
-  footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
-
-  @media (max-width: 52rem) {
-    .section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 2rem 2.25rem; }
-    dl.skills { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
-    dl.skills dd { margin-bottom: 0.75rem; }
-    .top nav { justify-content: flex-start; }
-  }
-  @media (max-width: 30rem) {
-    .actions .btn { flex-basis: 100%; text-align: center; }
-  }
-
-  /* ---------- intro: console-style boot sequence (only runs when html.intro is set) ---------- */
-  #boot { display: none; }
-  html.intro { overflow: hidden; }
-  html.intro #boot {
-    display: grid;
-    place-items: center;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: radial-gradient(ellipse at 50% 40%, #11294a 0%, #070f1d 58%, #03070d 100%);
-    color: #E8EEF7;
-    font-family: var(--display);
-    transition: opacity 0.7s ease;
-  }
-  #boot::before, #boot::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  #boot::before { background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px); }
-  #boot::after  { background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.6) 100%); }
-
-  .boot-inner {
+  /* the one shared shape: a game-menu window */
+  .win {
     position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
-    width: min(92vw, 28rem);
-    text-align: center;
+    background: linear-gradient(var(--win-a), var(--win-b));
+    border: 4px solid var(--cream);
+    box-shadow: inset 0 0 0 4px var(--win-edge), 8px 8px 0 var(--shadow);
+    padding: clamp(1.1rem, 3.2vw, 1.9rem);
   }
-  .boot-inner canvas {
-    width: min(58vw, 17rem);
-    aspect-ratio: 1;
-    opacity: 0;
-    transform: scale(0.9);
-    transition: opacity 1s ease, transform 1.3s cubic-bezier(0.16, 0.8, 0.24, 1);
-  }
-  #boot.s1 canvas { opacity: 1; transform: none; }
 
-  .boot-name {
-    margin: 0;
-    padding-left: 0.22em;
-    font-weight: 800;
-    font-size: clamp(1.4rem, 6vw, 2.1rem);
-    letter-spacing: 0.45em;
-    opacity: 0;
-    transition: opacity 1s ease, letter-spacing 1.8s cubic-bezier(0.16, 0.8, 0.24, 1);
+  .cmds a::before, .menu a::before, nav a::before, .btn .cur {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 0.42em;
+    height: 0.74em;
+    background: var(--cursor) no-repeat center / contain;
+    image-rendering: pixelated;
   }
-  #boot.s2 .boot-name { opacity: 1; letter-spacing: 0.22em; }
-  .boot-sub {
-    margin: -0.5rem 0 0;
-    font-weight: 500;
-    font-size: 0.78rem;
-    letter-spacing: 0.32em;
-    padding-left: 0.32em;
-    text-transform: uppercase;
-    color: #9FB0C8;
-    opacity: 0;
-    transition: opacity 1s ease 0.3s;
-  }
-  #boot.s2 .boot-sub { opacity: 1; }
 
-  .boot-log {
-    width: 100%;
-    max-width: 21rem;
-    min-height: 4.4rem;
-    margin: 0.6rem 0 0;
-    padding: 0;
-    list-style: none;
-    text-align: left;
-    font: 500 0.78rem/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace;
-    letter-spacing: 0.08em;
-    color: #9CC0F0;
-  }
-  .boot-log li { display: flex; align-items: baseline; opacity: 0; transition: opacity 0.25s ease; }
-  .boot-log li.on { opacity: 1; }
-  .boot-log i { flex: 1; margin: 0 0.6em; border-bottom: 1px dotted rgba(156,192,240,0.35); }
-  .boot-log b { font-weight: 600; color: #7FE0AE; opacity: 0; }
-  .boot-log li.ok b { opacity: 1; }
+  /* top bar */
+  .hud { position: sticky; top: 0; z-index: 20; background: var(--win-b); border-bottom: 4px solid var(--cream); box-shadow: 0 4px 0 var(--shadow); }
+  .hud .in { max-width: 62rem; margin-inline: auto; padding-inline: max(1rem, 4vw); min-height: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
+  .who { font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--gold); text-decoration: none; white-space: nowrap; }
+  .who:hover { color: var(--cream); }
+  nav { display: flex; flex-wrap: wrap; gap: 0 0.75rem; margin-left: auto; }
+  nav a { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding-inline: 0.25rem; font-family: var(--display); font-size: 1.55rem; color: var(--cream); text-decoration: none; }
+  nav a::before { position: absolute; left: -0.5em; top: 50%; margin-top: -0.37em; opacity: 0; }
+  nav a:hover::before, nav a:focus-visible::before { opacity: 1; }
+  nav a:hover { color: var(--gold); }
 
-  .boot-bar { width: 100%; max-width: 21rem; height: 2px; background: rgba(156,192,240,0.18); }
-  .boot-bar span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #5B8DEF, #9CC0F0); transition: width 2.2s cubic-bezier(0.3, 0.6, 0.4, 1); }
-  #boot.go .boot-bar span { width: 100%; }
-
-  .boot-prompt {
-    margin: 0.4rem 0 0;
-    min-height: 1.3rem;
-    padding-left: 0.35em;
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.35em;
-    color: #F2C66D;
-    opacity: 0;
+  /* title screen */
+  .title { position: relative; isolation: isolate; overflow: hidden; min-height: max(34rem, calc(100svh - 3.1rem)); text-align: center; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+  .title-in { max-width: 62rem; margin-inline: auto; padding: clamp(1.75rem, 5vh, 3.5rem) max(1rem, 4vw) clamp(10.5rem, 29vh, 18rem); }
+  .name { margin: 0 0 0.6rem; font-family: var(--display); font-weight: 400; font-size: clamp(3.8rem, 11.5vw, 8rem); line-height: 0.86; color: var(--cream); text-shadow: 0.04em 0.04em 0 var(--night), 0.08em 0.08em 0 #c4417a; }
+  .name span { display: inline-block; }
+  .lead { margin: 0 auto 1.3rem; max-width: 32ch; font-family: var(--display); font-size: clamp(1.8rem, 4.2vw, 2.4rem); line-height: 1.05; color: var(--gold); text-shadow: 3px 3px 0 var(--night); }
+  .dialog { max-width: 37rem; margin: 0 auto 1.5rem; padding: 0.8rem 1.15rem; text-align: left; }
+  .dialog p { margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.25rem; margin: 0; }
+  .btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.4rem; padding: 0.35rem 1.4rem 0.45rem; font-family: var(--display); font-size: 1.9rem; line-height: 1; text-decoration: none; color: #1a1040; background: var(--gold); border: 4px solid var(--cream); box-shadow: 5px 5px 0 var(--shadow); }
+  .btn:hover { color: #1a1040; background: #ffe27a; transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--shadow); }
+  .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
+  .btn .cur { filter: brightness(0.25); }
+  .btn--ghost { color: var(--cream); background: var(--win-b); }
+  .btn--ghost:hover { color: var(--cream); background: var(--win-a); }
+  .sound { margin-top: 1rem; min-height: 2.75rem; padding: 0.2rem 0.9rem 0.3rem; font-family: var(--display); font-size: 1.3rem; color: var(--cream); background: var(--win-b); border: 3px solid var(--cream); cursor: pointer; }
+  .sound:hover { color: var(--gold); }
+  @media (prefers-reduced-motion: no-preference) {
+    .name span { animation: drop 0.9s steps(8, end) both; }
+    .name span + span { animation-delay: 0.22s; }
+    .blink { animation: blink 1.5s steps(2, jump-none) infinite; }
+    .btn:hover .blink, .btn:focus-visible .blink { animation: none; }
   }
-  #boot.ready .boot-prompt { opacity: 1; animation: boot-blink 1.4s ease-in-out infinite; }
-  @keyframes boot-blink { 50% { opacity: 0.3; } }
+  @keyframes drop { from { transform: translateY(-0.9em); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes blink { 50% { opacity: 0.4; } }
 
-  .boot-ctl {
-    position: absolute;
-    z-index: 2;
-    top: max(0.8rem, env(safe-area-inset-top));
-    right: max(0.8rem, env(safe-area-inset-right));
-    display: flex;
-    gap: 0.5rem;
-  }
-  .boot-ctl button {
-    min-height: 2.5rem;
-    padding: 0.45rem 0.85rem;
-    font: 600 0.8rem var(--display);
-    letter-spacing: 0.08em;
-    color: #E8EEF7;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(156,192,240,0.4);
-    border-radius: 0.4rem;
-    cursor: pointer;
-  }
-  .boot-ctl button:hover { background: rgba(255,255,255,0.14); }
-  .boot-ctl button:focus-visible { outline: 3px solid #F2C66D; outline-offset: 2px; }
+  /* the rest of the game */
+  .col { max-width: 54rem; margin-inline: auto; padding-inline: max(1rem, 4vw); }
+  .screen { padding-top: clamp(3rem, 8vw, 4.5rem); }
+  .screen h2 { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 1.5rem; font-family: var(--display); font-weight: 400; font-size: clamp(2.8rem, 8vw, 4rem); line-height: 1; text-shadow: 4px 4px 0 #6a2478; }
+  .screen h2::before { content: ""; width: 0.38em; height: 0.66em; background: var(--cursor) no-repeat center / contain; image-rendering: pixelated; }
+  .stack-wins > .win + .win { margin-top: 2.25rem; }
+  .about { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+  .about p { margin: 0 !important; max-width: 62ch; }
 
-  #boot.leaving { opacity: 0; pointer-events: none; }
-  #boot.leaving canvas { transform: scale(1.7); opacity: 0; transition: transform 0.7s ease-in, opacity 0.7s ease-in; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 0.35rem; color: var(--muted); }
+  .badge { display: inline-block; padding: 0.05rem 0.65rem 0.15rem; font-family: var(--display); font-size: 1.3rem; line-height: 1.25; border: 3px solid var(--night); }
+  .badge--live { background: var(--mint); color: #062c1b; }
+  .badge--wip  { background: var(--gold); color: #3a2a00; }
+  .badge--done { background: var(--cyan); color: #04303a; }
+  .win h3 { margin: 0.2rem 0 0.5rem; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.05; }
+  .win p { margin: 0 0 0.6rem; max-width: 62ch; }
+  .win ul { list-style: none; margin: 0.8rem 0 0; padding: 0; max-width: 64ch; }
+  .win li { position: relative; margin: 0.55rem 0; padding-left: 1.4rem; }
+  .win li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem; background: var(--gold); }
+  .org { color: var(--muted); }
+  .stack { margin: 1rem 0 0; color: var(--muted); font-size: 1.02rem; }
+  .stack + .stack { margin-top: 0.4rem; }
+  .cmds { display: flex; flex-wrap: wrap; gap: 0.15rem 1.75rem; margin: 0.9rem 0 0 !important; font-family: var(--display); font-size: 1.6rem; }
+  .cmds a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; }
+
+  .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: 1.75rem; margin: 0; }
+  .items .win { margin: 0; padding: 1.1rem 1.25rem 1.25rem; }
+  .items dt { font-family: var(--display); font-size: 1.9rem; line-height: 1.05; color: var(--gold); margin-bottom: 0.35rem; }
+  .items dd { margin: 0; }
+
+  .menu { list-style: none; margin: 1.1rem 0 0; padding: 0; }
+  .win .menu li { margin: 0; padding: 0; }
+  .win .menu li::before { content: none; }
+  .menu a { display: flex; align-items: center; gap: 0.7rem; min-height: 3.5rem; padding: 0.4rem 0.6rem; color: var(--cream); text-decoration: none; border-top: 3px dotted rgba(246,241,225,0.28); flex-wrap: wrap; }
+  .menu li:first-child a { border-top: 0; }
+  .menu a::before { opacity: 0.55; align-self: center; width: 0.55rem; height: 0.95rem; }
+  .menu a:hover, .menu a:focus-visible { background: rgba(255,255,255,0.1); }
+  .menu a:hover::before, .menu a:focus-visible::before { opacity: 1; }
+  .menu b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--gold); min-width: 6.5rem; }
+  .menu span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; text-decoration-color: rgba(246,241,225,0.45); overflow-wrap: anywhere; }
+
+  footer { padding: 4rem 0 3.5rem; text-align: center; color: var(--muted); }
+  footer p { margin: 0; }
+  footer .thanks { font-family: var(--display); font-size: 2rem; color: var(--gold); margin-bottom: 0.3rem; }
+
+  @media (max-width: 34rem) {
+    .who { display: none; }
+    .moon { top: 0.7rem; right: 0.9rem; width: 2.6rem; }
+    .title-in { padding-top: 3.9rem; }
+    nav { margin-inline: auto; justify-content: center; }
+    nav { gap: 0 0.6rem; }
+    nav a { font-size: 1.45rem; padding-inline: 0.1rem; }
+    nav a::before { display: none; }
+    .btn { width: 100%; justify-content: center; }
+    .menu b { min-width: 0; flex-basis: 100%; }
+    .menu a::before { display: none; }
+  }
 </style>
 </head>
-<body>
-<div id="boot" role="dialog" aria-modal="true" aria-label="Intro">
-  <div class="boot-ctl">
-    <button type="button" id="boot-sound" aria-pressed="true">Sound: on</button>
-    <button type="button" id="boot-skip">Skip intro</button>
-  </div>
-  <div class="boot-inner">
-    <canvas id="boot-canvas" aria-hidden="true"></canvas>
-    <p class="boot-name">ASHANTI COCROFT</p>
-    <p class="boot-sub">Software Engineer</p>
-    <ul class="boot-log" aria-hidden="true">
-      <li><span>LOADING PROJECTS</span><i></i><b>OK</b></li>
-      <li><span>LOADING EXPERIENCE</span><i></i><b>OK</b></li>
-      <li><span>CHECKING SKILLS</span><i></i><b>OK</b></li>
-    </ul>
-    <div class="boot-bar" aria-hidden="true"><span></span></div>
-    <p class="boot-prompt" aria-live="polite"></p>
-  </div>
-</div>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top wrap">
-  <nav aria-label="Sections">
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="hud">
+  <div class="in">
+    <a class="who" href="#top">Ashanti Cocroft</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
-  <section class="hero wrap" aria-labelledby="name">
-    <h1 class="name" id="name"><span>Ashanti</span><span>Cocroft</span></h1>
-    <p class="lead">I build web apps and keep production systems running.</p>
-    <p class="intro">I graduated from Mississippi State University with a degree in Software Engineering. I built an online store that takes real orders, and I support the network and systems at a school district.</p>
-    <p class="status"><span class="chip chip--live">Open to work</span> <span>Entry-level software and systems roles anywhere in the US. I'm willing to relocate.</span></p>
-    <p class="actions">
-      <a class="btn" href="Ashanti_Cocroft_Resume.pdf">Download resume (PDF)</a>
-      <a href="https://github.com/AshantiC22">GitHub</a>
-      <a href="https://www.linkedin.com/in/ashanticocroft">LinkedIn</a>
-      <a href="mailto:ashanticocroft23@gmail.com">Email me</a>
-    </p>
+  <section class="title" aria-labelledby="name">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><defs><pattern id="d1" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 136)"><rect width="8" height="8" fill="#25104f"/><rect x="8" y="8" width="8" height="8" fill="#25104f"/></pattern><pattern id="d2" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 288)"><rect width="8" height="8" fill="#3d1a66"/><rect x="8" y="8" width="8" height="8" fill="#3d1a66"/></pattern><pattern id="d3" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 416)"><rect width="8" height="8" fill="#6a2478"/><rect x="8" y="8" width="8" height="8" fill="#6a2478"/></pattern><pattern id="d4" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 528)"><rect width="8" height="8" fill="#a63a7c"/><rect x="8" y="8" width="8" height="8" fill="#a63a7c"/></pattern><pattern id="d5" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 624)"><rect width="8" height="8" fill="#d9566f"/><rect x="8" y="8" width="8" height="8" fill="#d9566f"/></pattern><pattern id="d6" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 704)"><rect width="8" height="8" fill="#f98a5c"/><rect x="8" y="8" width="8" height="8" fill="#f98a5c"/></pattern></defs><rect x="0" y="0" width="1600" height="152" fill="#160c3a"/><rect x="0" y="152" width="1600" height="152" fill="#25104f"/><rect x="0" y="304" width="1600" height="128" fill="#3d1a66"/><rect x="0" y="432" width="1600" height="112" fill="#6a2478"/><rect x="0" y="544" width="1600" height="96" fill="#a63a7c"/><rect x="0" y="640" width="1600" height="80" fill="#d9566f"/><rect x="0" y="720" width="1600" height="180" fill="#f98a5c"/><rect x="0" y="136" width="1600" height="16" fill="url(#d1)"/><rect x="0" y="288" width="1600" height="16" fill="url(#d2)"/><rect x="0" y="416" width="1600" height="16" fill="url(#d3)"/><rect x="0" y="528" width="1600" height="16" fill="url(#d4)"/><rect x="0" y="624" width="1600" height="16" fill="url(#d5)"/><rect x="0" y="704" width="1600" height="16" fill="url(#d6)"/><path fill="#fff6dc" fill-opacity=".9" d="M924 448h4v4h-4zM1596 244h4v4h-4zM1048 248h4v4h-4zM380 56h4v4h-4zM288 52h4v4h-4zM808 236h4v4h-4zM28 432h4v4h-4zM948 172h4v4h-4zM172 240h4v4h-4zM832 288h4v4h-4zM1552 124h4v4h-4zM60 40h4v4h-4zM32 440h4v4h-4zM436 112h4v4h-4zM104 248h4v4h-4zM1448 208h4v4h-4zM1380 144h4v4h-4zM836 396h4v4h-4zM272 132h4v4h-4zM20 36h4v4h-4zM996 96h4v4h-4zM384 236h4v4h-4zM1212 160h4v4h-4zM1232 336h4v4h-4zM528 12h4v4h-4zM672 432h4v4h-4zM1228 196h4v4h-4zM928 72h4v4h-4zM988 432h4v4h-4zM788 100h4v4h-4zM1248 132h4v4h-4zM324 384h4v4h-4zM1132 108h4v4h-4zM792 456h4v4h-4zM220 24h4v4h-4zM520 128h4v4h-4zM800 136h4v4h-4zM1220 256h4v4h-4zM356 480h4v4h-4zM1144 340h4v4h-4zM1256 44h4v4h-4zM548 216h4v4h-4zM752 276h4v4h-4zM268 52h4v4h-4zM920 176h4v4h-4zM1412 272h4v4h-4zM36 248h4v4h-4zM1432 164h4v4h-4zM40 312h4v4h-4zM984 40h4v4h-4zM652 76h4v4h-4zM152 236h4v4h-4zM1508 28h4v4h-4zM1508 384h4v4h-4zM852 488h4v4h-4zM1356 200h4v4h-4zM524 456h4v4h-4zM676 204h4v4h-4zM1420 304h4v4h-4zM944 436h4v4h-4zM1060 392h4v4h-4zM44 124h4v4h-4zM228 260h4v4h-4zM1348 476h4v4h-4zM20 196h4v4h-4z"/><path fill="#9fd0ff" fill-opacity=".9" d="M1200 104h8v8h-8zM1420 332h8v8h-8zM1260 340h8v8h-8zM120 24h8v8h-8zM492 312h8v8h-8zM400 272h8v8h-8zM600 260h8v8h-8zM168 368h8v8h-8zM220 212h8v8h-8zM592 204h8v8h-8zM1156 328h8v8h-8zM636 176h8v8h-8zM1496 400h8v8h-8zM1316 204h8v8h-8zM860 116h8v8h-8zM40 112h8v8h-8zM84 80h8v8h-8zM148 44h8v8h-8zM1192 332h8v8h-8zM636 472h8v8h-8zM160 220h8v8h-8zM140 72h8v8h-8zM416 388h8v8h-8zM120 28h8v8h-8zM284 308h8v8h-8zM696 188h8v8h-8zM968 468h8v8h-8zM1020 300h8v8h-8zM24 316h8v8h-8zM184 332h8v8h-8zM632 312h8v8h-8z"/><path fill="#ffe9a8" fill-opacity=".85" d="M1424 120h8v8h-8zM1416 120h8v8h-8zM1432 120h8v8h-8zM1424 112h8v8h-8zM1424 128h8v8h-8zM1400 152h8v8h-8zM1392 152h8v8h-8zM1408 152h8v8h-8zM1400 144h8v8h-8zM1400 160h8v8h-8z"/><path fill="#7a2a8a" d="M-16 712h96v188h-96zM80 712h72v188h-72zM152 712h64v188h-64zM160 696h48v16h-48zM216 688h64v212h-64zM280 704h64v196h-64zM288 688h48v16h-48zM344 712h64v188h-64zM408 768h72v132h-72zM416 744h56v24h-56zM480 776h64v124h-64zM544 744h80v156h-80zM552 736h64v8h-64zM624 760h64v140h-64zM632 736h48v24h-48zM688 760h64v140h-64zM696 736h48v24h-48zM752 760h96v140h-96zM760 752h80v8h-80zM848 744h72v156h-72zM856 728h56v16h-56zM920 704h56v196h-56zM976 696h88v204h-88zM984 672h72v24h-72zM1064 768h80v132h-80zM1144 696h64v204h-64zM1208 744h56v156h-56zM1216 720h40v24h-40zM1264 744h48v156h-48zM1272 736h32v8h-32zM1312 712h56v188h-56zM1320 696h40v16h-40zM1368 776h80v124h-80zM1448 760h80v140h-80zM1528 736h56v164h-56zM1584 712h88v188h-88zM1592 688h72v24h-72z"/><path fill="#120a2b" d="M-16 752h96v148h-96zM-8 744h80v8h-80zM80 776h48v124h-48zM88 768h32v8h-32zM128 752h48v148h-48zM136 728h32v24h-32zM176 760h56v140h-56zM184 736h40v24h-40zM232 784h72v116h-72zM240 760h56v24h-56zM304 768h96v132h-96zM312 752h80v16h-80zM400 808h72v92h-72zM408 792h56v16h-56zM472 800h64v100h-64zM480 776h48v24h-48zM536 752h88v148h-88zM544 736h72v16h-72zM624 800h88v100h-88zM712 768h64v132h-64zM776 760h48v140h-48zM784 744h32v16h-32zM824 808h96v92h-96zM920 784h88v116h-88zM1008 800h96v100h-96zM1104 736h96v164h-96zM1112 720h80v16h-80zM1200 816h80v84h-80zM1280 736h96v164h-96zM1376 808h104v92h-104zM1384 784h88v24h-88zM1480 816h72v84h-72zM1488 808h56v8h-56zM1552 736h48v164h-48zM1560 720h32v16h-32zM1600 792h88v108h-88z"/><path fill="#120a2b" d="M200 704h8v32h-8zM264 712h8v48h-8zM352 704h8v48h-8zM744 744h8v24h-8zM1152 680h8v40h-8zM1240 792h8v24h-8zM1512 776h8v32h-8zM1576 696h8v24h-8z"/><path fill="#ffd447" d="M40 792h8v8h-8zM40 816h8v8h-8zM104 816h8v8h-8zM104 840h8v8h-8zM136 768h8v8h-8zM152 768h8v8h-8zM200 824h8v8h-8zM240 800h8v8h-8zM240 848h8v8h-8zM376 784h8v8h-8zM328 808h8v8h-8zM344 808h8v8h-8zM312 832h8v8h-8zM328 832h8v8h-8zM344 832h8v8h-8zM360 832h8v8h-8zM408 824h8v8h-8zM440 824h8v8h-8zM456 824h8v8h-8zM480 816h8v8h-8zM496 816h8v8h-8zM496 840h8v8h-8zM544 768h8v8h-8zM576 768h8v8h-8zM592 768h8v8h-8zM544 792h8v8h-8zM560 792h8v8h-8zM576 816h8v8h-8zM544 840h8v8h-8zM664 816h8v8h-8zM664 840h8v8h-8zM680 840h8v8h-8zM696 840h8v8h-8zM720 784h8v8h-8zM752 784h8v8h-8zM720 808h8v8h-8zM736 832h8v8h-8zM800 800h8v8h-8zM784 848h8v8h-8zM864 824h8v8h-8zM944 800h8v8h-8zM992 800h8v8h-8zM976 824h8v8h-8zM1064 816h8v8h-8zM1032 840h8v8h-8zM1064 840h8v8h-8zM1080 840h8v8h-8zM1144 776h8v8h-8zM1112 800h8v8h-8zM1144 800h8v8h-8zM1176 800h8v8h-8zM1144 824h8v8h-8zM1160 848h8v8h-8zM1288 752h8v8h-8zM1336 752h8v8h-8zM1336 776h8v8h-8zM1304 824h8v8h-8zM1352 824h8v8h-8zM1288 848h8v8h-8zM1320 848h8v8h-8zM1432 824h8v8h-8zM1448 824h8v8h-8zM1464 824h8v8h-8zM1464 848h8v8h-8zM1520 832h8v8h-8zM1560 752h8v8h-8zM1560 776h8v8h-8zM1576 776h8v8h-8zM1576 848h8v8h-8zM1608 808h8v8h-8zM1624 808h8v8h-8zM1608 832h8v8h-8zM1640 832h8v8h-8z"/><path fill="#ff4fa3" d="M200 696h8v8h-8zM264 704h8v8h-8zM352 696h8v8h-8zM744 736h8v8h-8zM1152 672h8v8h-8zM1240 784h8v8h-8zM1512 768h8v8h-8zM1576 688h8v8h-8z"/></svg>
+    <svg class="moon" viewBox="0 0 15 15" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff2c2" d="M0 6h1v1h-1zM0 7h1v1h-1zM0 8h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM4 13h1v1h-1zM5 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM6 13h1v1h-1zM7 0h1v1h-1zM7 1h1v1h-1zM7 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM8 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM13 4h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1z"/><path fill="#e8d795" d="M6 14h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM9 11h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM10 10h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1zM10 13h1v1h-1zM11 9h1v1h-1zM11 10h1v1h-1zM11 11h1v1h-1zM11 12h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1z"/><path fill="#e8d795" d="M4 5h1v1h-1zM5 5h1v1h-1zM8 3h1v1h-1zM9 9h1v1h-1zM3 9h1v1h-1zM7 8h1v1h-1z"/></svg>
+    <div class="title-in">
+      <h1 class="name" id="name"><span>Ashanti</span> <span>Cocroft</span></h1>
+      <p class="lead">I build web apps and keep production systems running.</p>
+      <div class="win dialog">
+        <p><span class="badge badge--live">Open to work</span> Entry-level software and systems roles anywhere in the US. I'm willing to relocate.</p>
+      </div>
+      <p class="actions">
+        <a class="btn" id="start" href="#projects"><span class="cur" aria-hidden="true"></span><span class="blink">Press start</span></a>
+        <a class="btn btn--ghost" href="Ashanti_Cocroft_Resume.pdf">Download resume (PDF)</a>
+      </p>
+      <button class="sound" id="sound" type="button">Sound: on</button>
+    </div>
   </section>
 
-  <div class="wrap">
+  <div class="col">
 
-    <section class="section" id="projects" aria-labelledby="h-projects">
+    <div class="win about">
+      <p>I graduated from Mississippi State University with a degree in Software Engineering. I built an online store that takes real orders, and I support the network and systems at a school district.</p>
+    </div>
+
+    <section class="screen" id="projects" aria-labelledby="h-projects">
       <h2 id="h-projects">Projects</h2>
-      <div>
+      <div class="stack-wins">
 
-        <article class="row">
-          <div class="row-meta"><span class="chip chip--live">Live in production</span><span>2026</span></div>
+        <article class="win">
+          <p class="meta"><span class="badge badge--live">Live in production</span><span>2026</span></p>
           <h3>Villain Culture</h3>
           <p>An online store with a React front end and a serverless AWS backend. It processes real customer orders.</p>
           <ul>
@@ -398,14 +229,14 @@
             <li>Integrated Stripe payments so card data never touches the server, in line with PCI DSS requirements.</li>
           </ul>
           <p class="stack">Built with React, Node.js, AWS Lambda, API Gateway, DynamoDB, Stripe and GitHub Actions.</p>
-          <p class="links">
+          <p class="cmds">
             <a href="https://vllnculture.com">Visit vllnculture.com</a>
             <a href="https://github.com/AshantiC22/villain-society">Read the code</a>
           </p>
         </article>
 
-        <article class="row">
-          <div class="row-meta"><span class="chip chip--wip">In progress</span><span>2026</span></div>
+        <article class="win">
+          <p class="meta"><span class="badge badge--wip">In progress</span><span>2026</span></p>
           <h3>Same-Day Home Premiere</h3>
           <p>A pay-per-view platform that unlocks a movie for paying home viewers at its premiere time. I'm building the database first, then the API.</p>
           <ul>
@@ -417,14 +248,14 @@
           </ul>
           <p class="stack">Built with PostgreSQL 16, Docker, Python, SQLAlchemy, Alembic and pytest.</p>
           <p class="stack">Next: FastAPI for accounts and the movie catalog, then Stripe payments and the premiere countdown.</p>
-          <p class="links">
+          <p class="cmds">
             <a href="https://github.com/AshantiC22/same-day-home-premiere/tree/main/docs">Read the design docs</a>
             <a href="https://github.com/AshantiC22/same-day-home-premiere">Read the code</a>
           </p>
         </article>
 
-        <article class="row">
-          <div class="row-meta"><span class="chip chip--done">Delivered for a client</span><span>2026</span></div>
+        <article class="win">
+          <p class="meta"><span class="badge badge--done">Delivered for a client</span><span>2026</span></p>
           <h3>Garner Lumley Electric Supply</h3>
           <p>A production website for a commercial client, built with HTML and CSS. I also resolved domain, DNS and hosting configuration problems across platforms.</p>
         </article>
@@ -432,12 +263,12 @@
       </div>
     </section>
 
-    <section class="section" id="experience" aria-labelledby="h-experience">
+    <section class="screen" id="experience" aria-labelledby="h-experience">
       <h2 id="h-experience">Experience</h2>
-      <div>
+      <div class="stack-wins">
 
-        <article class="row">
-          <div class="row-meta"><span>2025 to now</span></div>
+        <article class="win">
+          <p class="meta"><span>2025 to now</span></p>
           <h3>Systems and Network Administrator Intern</h3>
           <p class="org">Lamar County School District, Lamar County, MS</p>
           <ul>
@@ -447,8 +278,8 @@
           </ul>
         </article>
 
-        <article class="row">
-          <div class="row-meta"><span>Aug 2026 to now</span></div>
+        <article class="win">
+          <p class="meta"><span>Aug 2026 to now</span></p>
           <h3>Operator Technician</h3>
           <p class="org">Linde PG Technologies (GE Aerospace JV), Ellisville, MS</p>
           <ul>
@@ -457,8 +288,8 @@
           </ul>
         </article>
 
-        <article class="row">
-          <div class="row-meta"><span>December 2025</span></div>
+        <article class="win">
+          <p class="meta"><span>December 2025</span></p>
           <h3>Bachelor of Science in Software Engineering</h3>
           <p class="org">Mississippi State University, Starkville, MS</p>
           <p>Coursework: Operating Systems, Computer Networks, Databases, Software Design, Data Structures and Algorithms.</p>
@@ -467,35 +298,28 @@
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="h-skills">
+    <section class="screen" id="skills" aria-labelledby="h-skills">
       <h2 id="h-skills">Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd>JavaScript (ES6+), Python, SQL, HTML5, CSS3</dd>
-        <dt>Web and data</dt>
-        <dd>Node.js, React, React Router, Tailwind CSS, Vite, REST API design, PostgreSQL, SQLAlchemy, Alembic, DynamoDB</dd>
-        <dt>Cloud and DevOps</dt>
-        <dd>AWS (Lambda, API Gateway, S3, CloudFront, DynamoDB, IAM, CloudWatch, Route 53), Docker, Git, GitHub Actions, CI/CD</dd>
-        <dt>Testing and debugging</dt>
-        <dd>pytest, debugging, CloudWatch logging</dd>
-        <dt>Systems and networking</dt>
-        <dd>TCP/IP, DHCP, DNS, firewall management, ticketing systems, scripting</dd>
-        <dt>AI tools</dt>
-        <dd>Claude, GitHub Copilot</dd>
-        <dt>Learning now</dt>
-        <dd>FastAPI, Linux command line</dd>
+      <dl class="items">
+        <div class="win"><dt>Languages</dt><dd>JavaScript (ES6+), Python, SQL, HTML5, CSS3</dd></div>
+        <div class="win"><dt>Web and data</dt><dd>Node.js, React, React Router, Tailwind CSS, Vite, REST API design, PostgreSQL, SQLAlchemy, Alembic, DynamoDB</dd></div>
+        <div class="win"><dt>Cloud and DevOps</dt><dd>AWS (Lambda, API Gateway, S3, CloudFront, DynamoDB, IAM, CloudWatch, Route 53), Docker, Git, GitHub Actions, CI/CD</dd></div>
+        <div class="win"><dt>Testing and debugging</dt><dd>pytest, debugging, CloudWatch logging</dd></div>
+        <div class="win"><dt>Systems and networking</dt><dd>TCP/IP, DHCP, DNS, firewall management, ticketing systems, scripting</dd></div>
+        <div class="win"><dt>AI tools</dt><dd>Claude, GitHub Copilot</dd></div>
+        <div class="win"><dt>Learning now</dt><dd>FastAPI, Linux command line</dd></div>
       </dl>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="h-contact">
+    <section class="screen" id="contact" aria-labelledby="h-contact">
       <h2 id="h-contact">Contact</h2>
-      <div>
-        <p style="margin:0;max-width:60ch">I'm looking for an entry-level software or systems role. Email is the fastest way to reach me.</p>
-        <ul class="contact-list">
-          <li><span>Email</span><a href="mailto:ashanticocroft23@gmail.com">ashanticocroft23@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ashanticocroft">linkedin.com/in/ashanticocroft</a></li>
-          <li><span>GitHub</span><a href="https://github.com/AshantiC22">github.com/AshantiC22</a></li>
-          <li><span>Resume</span><a href="Ashanti_Cocroft_Resume.pdf">Download the PDF</a></li>
+      <div class="win">
+        <p>I'm looking for an entry-level software or systems role. Email is the fastest way to reach me.</p>
+        <ul class="menu">
+          <li><a href="mailto:ashanticocroft23@gmail.com"><b>Email</b><span>ashanticocroft23@gmail.com</span></a></li>
+          <li><a href="https://www.linkedin.com/in/ashanticocroft"><b>LinkedIn</b><span>linkedin.com/in/ashanticocroft</span></a></li>
+          <li><a href="https://github.com/AshantiC22"><b>GitHub</b><span>github.com/AshantiC22</span></a></li>
+          <li><a href="Ashanti_Cocroft_Resume.pdf"><b>Resume</b><span>Download the PDF</span></a></li>
         </ul>
       </div>
     </section>
@@ -504,172 +328,38 @@
 </main>
 
 <footer>
-  <div class="wrap">&copy; 2026 Ashanti Cocroft</div>
+  <p class="thanks">Thanks for playing.</p>
+  <p>&copy; 2026 Ashanti Cocroft</p>
 </footer>
+
 <script>
-/* Intro sequence. The site underneath is real HTML that is always present; this only draws on top of it. */
+/* Sound: a short original chiptune arpeggio, played only when the visitor presses Press start and sound is on. */
 (function () {
-  window.__introReady = true;
-  var root = document.documentElement;
-  var boot = document.getElementById('boot');
-  if (!boot || !root.classList.contains('intro')) return;
-
-  var state = 'booting';            /* booting -> ready -> leaving -> done */
-  var timers = [], raf = 0, sound = true;
-  var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-  var promptEl = boot.querySelector('.boot-prompt');
-  var lines = boot.querySelectorAll('.boot-log li');
-  var behind = [].filter.call(document.body.children, function (el) {
-    return el !== boot && el.tagName !== 'SCRIPT';
+  var btn = document.getElementById('sound'), start = document.getElementById('start'), on = true;
+  btn.addEventListener('click', function () {
+    on = !on;
+    btn.textContent = on ? 'Sound: on' : 'Sound: off';
   });
-  behind.forEach(function (el) { el.setAttribute('inert', ''); });
-
-  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function clearAll() { timers.forEach(clearTimeout); timers = []; }
-
-  /* ----- timeline ----- */
-  at(80,   function () { boot.classList.add('s1'); });
-  at(700,  function () { boot.classList.add('s2'); });
-  at(1200, function () { boot.classList.add('go'); });
-  [1300, 1800, 2300].forEach(function (ms, i) {
-    at(ms,       function () { lines[i].classList.add('on'); });
-    at(ms + 380, function () { lines[i].classList.add('ok'); });
-  });
-  at(3500, ready);
-
-  function ready() {
-    if (state !== 'booting') return;
-    state = 'ready';
-    promptEl.textContent = coarse ? 'TAP TO START' : 'PRESS ANY KEY';
-    boot.classList.add('s1', 's2', 'go', 'ready');
-    for (var i = 0; i < lines.length; i++) lines[i].classList.add('on', 'ok');
-    at(7000, function () { leave(false); });      /* nobody is ever stuck here */
-  }
-
-  function start() {
-    if (state === 'booting') { clearAll(); ready(); return; }   /* first press fast-forwards */
-    if (state === 'ready') leave(true);
-  }
-
-  function leave(withSound) {
-    if (state === 'leaving' || state === 'done') return;
-    state = 'leaving';
-    clearAll();
-    if (withSound && sound) chime();
-    boot.classList.add('leaving');
-    at(750, finish);
-  }
-
-  function finish() {
-    if (state === 'done') return;
-    state = 'done';
-    clearAll();
-    cancelAnimationFrame(raf);
-    root.classList.remove('intro');
-    behind.forEach(function (el) { el.removeAttribute('inert'); });
-    try { sessionStorage.setItem('ac-intro', '1'); } catch (e) {}
-    window.scrollTo(0, 0);
-  }
-
-  /* ----- input ----- */
-  boot.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('button')) return;
-    start();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (state === 'done') return;
-    if (e.key === 'Escape') { finish(); return; }
-    if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].indexOf(e.key) > -1) return;
-    if (e.target.closest && e.target.closest('button')) return;
-    start();
-  });
-  document.getElementById('boot-skip').addEventListener('click', function () { finish(); });
-  var soundBtn = document.getElementById('boot-sound');
-  soundBtn.addEventListener('click', function () {
-    sound = !sound;
-    soundBtn.setAttribute('aria-pressed', String(sound));
-    soundBtn.textContent = sound ? 'Sound: on' : 'Sound: off';
-  });
-
-  /* ----- chime: an original synthesized chord, played only after the visitor's own key press or tap ----- */
-  function chime() {
+  start.addEventListener('click', function () {
+    if (!on) return;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      var ctx = new AC();
-      var t0 = ctx.currentTime + 0.03;
-      var master = ctx.createGain();
-      master.gain.value = 0.07;
-      master.connect(ctx.destination);
-      [[146.83, 0], [220.0, 0.12], [369.99, 0.26], [554.37, 0.4], [739.99, 0.55], [1174.66, 0.75]].forEach(function (n) {
-        [-5, 5].forEach(function (cents) {
-          var o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = n[0] < 300 ? 'triangle' : 'sine';
-          o.frequency.value = n[0];
-          o.detune.value = cents;
-          var s = t0 + n[1];
-          g.gain.setValueAtTime(0.0001, s);
-          g.gain.linearRampToValueAtTime(0.5, s + 0.5);
-          g.gain.exponentialRampToValueAtTime(0.0001, s + 2.6);
-          o.connect(g); g.connect(master);
-          o.start(s); o.stop(s + 2.8);
-        });
+      var c = new AC(), t = c.currentTime + 0.02, master = c.createGain();
+      master.gain.value = 0.05;
+      master.connect(c.destination);
+      [[523.25, 0, 0.07], [659.25, 0.08, 0.07], [783.99, 0.16, 0.07], [1046.5, 0.24, 0.24]].forEach(function (n) {
+        var o = c.createOscillator(), e = c.createGain();
+        o.type = 'square';
+        o.frequency.value = n[0];
+        e.gain.setValueAtTime(1, t + n[1]);
+        e.gain.exponentialRampToValueAtTime(0.001, t + n[1] + n[2] + 0.05);
+        o.connect(e); e.connect(master);
+        o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.06);
       });
-      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 4200);
+      setTimeout(function () { try { c.close(); } catch (e) {} }, 900);
     } catch (e) {}
-  }
-
-  /* ----- the shape: two nested wireframe octahedra and a tilted ring, drawn by hand on a canvas ----- */
-  var cv = document.getElementById('boot-canvas');
-  var cx = cv.getContext('2d');
-  var V = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]], E = [];
-  for (var a = 0; a < 6; a++) for (var b = a + 1; b < 6; b++) if (!(a % 2 === 0 && b === a + 1)) E.push([a, b]);
-  var ring = [];
-  for (var k = 0; k < 64; k++) { var th = k / 64 * Math.PI * 2; ring.push([Math.cos(th) * 1.5, 0, Math.sin(th) * 1.5]); }
-
-  function size() {
-    var d = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(cv.clientWidth * d);
-    cv.height = Math.round(cv.clientHeight * d);
-    cx.setTransform(d, 0, 0, d, 0, 0);
-  }
-  size();
-  window.addEventListener('resize', size);
-
-  function xf(p, ax, ay, s) {
-    var x = p[0] * s, y = p[1] * s, z = p[2] * s, c, n;
-    c = Math.cos(ay); n = Math.sin(ay); var x1 = x * c + z * n, z1 = -x * n + z * c;
-    c = Math.cos(ax); n = Math.sin(ax); var y1 = y * c - z1 * n, z2 = y * n + z1 * c;
-    return [x1, y1, z2];
-  }
-  function proj(p, w) { var f = w * 0.3 / (1 - p[2] / 4.2); return [w / 2 + p[0] * f, w / 2 + p[1] * f, p[2]]; }
-
-  function shape(t, ax, ay, s, alpha) {
-    var w = cv.clientWidth, P = V.map(function (v) { return proj(xf(v, ax, ay, s), w); });
-    cx.lineWidth = 1.4;
-    E.forEach(function (e) {
-      var z = (P[e[0]][2] + P[e[1]][2]) / 2, al = alpha * (0.45 + 0.4 * (z + 1) / 2);
-      cx.strokeStyle = 'rgba(156,192,240,' + al.toFixed(3) + ')';
-      cx.beginPath(); cx.moveTo(P[e[0]][0], P[e[0]][1]); cx.lineTo(P[e[1]][0], P[e[1]][1]); cx.stroke();
-    });
-    cx.fillStyle = 'rgba(242,198,109,' + alpha + ')';
-    P.forEach(function (p) { cx.beginPath(); cx.arc(p[0], p[1], 2.2, 0, 6.2832); cx.fill(); });
-  }
-
-  function frame(ms) {
-    var w = cv.clientWidth;
-    cx.clearRect(0, 0, w, cv.clientHeight);
-    cx.shadowColor = '#5B8DEF'; cx.shadowBlur = 12;
-    var t = ms / 1000;
-    cx.strokeStyle = 'rgba(156,192,240,0.22)'; cx.lineWidth = 1; cx.setLineDash([2, 5]);
-    cx.beginPath();
-    ring.forEach(function (p, i) { var q = proj(xf(p, 1.1, t * 0.35, 1), w); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); });
-    cx.closePath(); cx.stroke(); cx.setLineDash([]);
-    shape(t, t * 0.55, t * 0.85, 1.0, 0.95);
-    shape(t, -t * 0.7, -t * 1.1, 0.5, 0.8);
-    raf = requestAnimationFrame(frame);
-  }
-  raf = requestAnimationFrame(frame);
+  });
 })();
 </script>
 </body>
