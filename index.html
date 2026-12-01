@@ -3,364 +3,421 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#160c3a">
-<title>Ashanti Cocroft - Software Engineer</title>
-<meta name="description" content="Software engineer in Mississippi. I build web apps with React, Node.js, Python and AWS, and I support production systems. Open to entry-level roles.">
-<meta property="og:title" content="Ashanti Cocroft - Software Engineer">
-<meta property="og:description" content="I build web apps and keep production systems running. Open to entry-level software and systems roles anywhere in the US.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#dde3e8">
+<title>Ashanti Cocroft | Software Engineer</title>
+<meta name="description" content="Software engineer who builds back ends that hold up: Python, FastAPI, PostgreSQL, Docker, AWS and CI. Open to relocation and on-site roles.">
+<meta property="og:title" content="Ashanti Cocroft | Software Engineer">
+<meta property="og:description" content="Back ends with rules enforced in the database, tests on every push, and queries measured before they're tuned. Open to relocation.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d2b9e'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23f6f1e1' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23ffd447'%3EAC%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:url" content="https://ashantic22.github.io/">
+<link rel="canonical" href="https://ashantic22.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 4h32l12 10v46H4V14z' fill='%23e9d196'/%3E%3Ccircle cx='32' cy='15' r='5' fill='%2315202b'/%3E%3Ctext x='32' y='49' font-family='Arial Narrow,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='%2315202b'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ashanti Cocroft","jobTitle":"Software Engineer","url":"https://ashantic22.github.io/","email":"mailto:ashanticocroft23@gmail.com","alumniOf":"Mississippi State University","address":{"@type":"PostalAddress","addressLocality":"Sumrall","addressRegion":"MS","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/ashanticocroft","https://github.com/AshantiC22"]}
+</script>
 <style>
-  @font-face { font-family: "Jersey15"; src: url("fonts/jersey-15.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Pixelify"; src: url("fonts/pixelify-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Pixelify"; src: url("fonts/pixelify-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url("fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url("fonts/barlow-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
   :root {
-    --night: #160c3a;
-    --win-a: #2332b0;
-    --win-b: #141c80;
-    --win-edge: #5b73ff;
-    --cream: #f6f1e1;
-    --muted: #cfcaf5;
-    --gold: #ffd447;
-    --mint: #6bffb0;
-    --cyan: #4fe3ff;
-    --link: #9aeaff;
-    --shadow: #07041a;
-    --display: "Jersey15", "Arial Narrow", Impact, sans-serif;
-    --body: "Pixelify", "Trebuchet MS", system-ui, sans-serif;
-    /* the menu cursor: a stepped, pixel-art triangle */
-    --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cg fill='%23ffd447'%3E%3Crect width='1' height='1'/%3E%3Crect y='1' width='2' height='1'/%3E%3Crect y='2' width='3' height='1'/%3E%3Crect y='3' width='4' height='1'/%3E%3Crect y='4' width='3' height='1'/%3E%3Crect y='5' width='2' height='1'/%3E%3Crect y='6' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+    --paper: #dde3e8;      /* shop-floor steel grey, the page */
+    --panel: #f2f4f6;      /* the project sheets */
+    --panel-2: #e7ebef;    /* the results column */
+    --ink: #15202b;        /* text */
+    --ink-2: #46535f;      /* secondary text */
+    --rule: #b5bfc8;
+    --manila: #e9d196;     /* parts tags */
+    --manila-ring: #f6e7bd;
+    --manila-ink: #634b18;
+    --stamp: #2c43c2;      /* inspection stamp ink, also links */
+    --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+    --cond: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 4rem; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body {
-    margin: 0;
-    background: var(--night);
-    color: var(--cream);
-    font-family: var(--body);
-    font-size: 1.15rem;
-    line-height: 1.55;
-    -webkit-font-smoothing: none;
-    font-variant-ligatures: none;
-    font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
-  }
-  a { color: var(--link); text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
-  a:hover { color: var(--gold); }
-  :focus-visible { outline: 4px solid var(--cyan); outline-offset: 3px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.55 var(--body); }
+  a { color: var(--stamp); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--cond); font-weight: 700; line-height: 1; margin: 0; }
+  p { margin: 0; }
 
-  .moon { position: absolute; z-index: -1; top: clamp(0.9rem, 4vh, 2rem); right: max(0.9rem, 7vw); width: clamp(3.4rem, 8vw, 6.5rem); height: auto; display: block; }
-
-  .skip { position: absolute; left: -999px; top: 0; z-index: 50; background: var(--gold); color: #1a1040; padding: 0.6rem 0.9rem; font-family: var(--display); font-size: 1.3rem; }
-  .skip:focus { left: 1rem; top: 1rem; }
-
-  /* the one shared shape: a game-menu window */
-  .win {
-    position: relative;
-    background: linear-gradient(var(--win-a), var(--win-b));
-    border: 4px solid var(--cream);
-    box-shadow: inset 0 0 0 4px var(--win-edge), 8px 8px 0 var(--shadow);
-    padding: clamp(1.1rem, 3.2vw, 1.9rem);
-  }
-
-  .cmds a::before, .menu a::before, nav a::before, .btn .cur {
-    content: "";
-    display: inline-block;
-    flex: none;
-    width: 0.42em;
-    height: 0.74em;
-    background: var(--cursor) no-repeat center / contain;
-    image-rendering: pixelated;
-  }
+  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  .skip { position: absolute; left: -999px; top: 0.5rem; z-index: 10; background: var(--ink); color: var(--panel); padding: 0.5rem 0.9rem; font-family: var(--cond); font-weight: 600; font-size: 1.2rem; }
+  .skip:focus { left: 0.5rem; }
 
   /* top bar */
-  .hud { position: sticky; top: 0; z-index: 20; background: var(--win-b); border-bottom: 4px solid var(--cream); box-shadow: 0 4px 0 var(--shadow); }
-  .hud .in { max-width: 62rem; margin-inline: auto; padding-inline: max(1rem, 4vw); min-height: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
-  .who { font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--gold); text-decoration: none; white-space: nowrap; }
-  .who:hover { color: var(--cream); }
-  nav { display: flex; flex-wrap: wrap; gap: 0 0.75rem; margin-left: auto; }
-  nav a { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding-inline: 0.25rem; font-family: var(--display); font-size: 1.55rem; color: var(--cream); text-decoration: none; }
-  nav a::before { position: absolute; left: -0.5em; top: 50%; margin-top: -0.37em; opacity: 0; }
-  nav a:hover::before, nav a:focus-visible::before { opacity: 1; }
-  nav a:hover { color: var(--gold); }
+  .top { border-bottom: 1px solid var(--rule); }
+  .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; min-height: 4rem; padding-block: 0.5rem; }
+  .brand { font-family: var(--cond); font-weight: 700; font-size: 1.55rem; color: var(--ink); text-decoration: none; }
+  .top ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.4rem; margin: 0; padding: 0; }
+  .top li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--cond); font-weight: 600; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+  .top li a:hover { color: var(--stamp); text-decoration: underline; }
+  .top li a.pdf { min-height: 2.5rem; padding: 0 0.9rem; border: 2px solid var(--ink); }
+  .top li a.pdf:hover { background: var(--ink); color: var(--panel); text-decoration: none; }
 
-  /* title screen */
-  .title { position: relative; isolation: isolate; overflow: hidden; min-height: max(34rem, calc(100svh - 3.1rem)); text-align: center; }
-  .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
-  .title-in { max-width: 62rem; margin-inline: auto; padding: clamp(1.75rem, 5vh, 3.5rem) max(1rem, 4vw) clamp(10.5rem, 29vh, 18rem); }
-  .name { margin: 0 0 0.6rem; font-family: var(--display); font-weight: 400; font-size: clamp(3.8rem, 11.5vw, 8rem); line-height: 0.86; color: var(--cream); text-shadow: 0.04em 0.04em 0 var(--night), 0.08em 0.08em 0 #c4417a; }
-  .name span { display: inline-block; }
-  .lead { margin: 0 auto 1.3rem; max-width: 32ch; font-family: var(--display); font-size: clamp(1.8rem, 4.2vw, 2.4rem); line-height: 1.05; color: var(--gold); text-shadow: 3px 3px 0 var(--night); }
-  .dialog { max-width: 37rem; margin: 0 auto 1.5rem; padding: 0.8rem 1.15rem; text-align: left; }
-  .dialog p { margin: 0; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.25rem; margin: 0; }
-  .btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.4rem; padding: 0.35rem 1.4rem 0.45rem; font-family: var(--display); font-size: 1.9rem; line-height: 1; text-decoration: none; color: #1a1040; background: var(--gold); border: 4px solid var(--cream); box-shadow: 5px 5px 0 var(--shadow); }
-  .btn:hover { color: #1a1040; background: #ffe27a; transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--shadow); }
-  .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
-  .btn .cur { filter: brightness(0.25); }
-  .btn--ghost { color: var(--cream); background: var(--win-b); }
-  .btn--ghost:hover { color: var(--cream); background: var(--win-a); }
-  .sound { margin-top: 1rem; min-height: 2.75rem; padding: 0.2rem 0.9rem 0.3rem; font-family: var(--display); font-size: 1.3rem; color: var(--cream); background: var(--win-b); border: 3px solid var(--cream); cursor: pointer; }
-  .sound:hover { color: var(--gold); }
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 6rem) clamp(3.5rem, 8vw, 6rem); }
+  h1 { font-size: clamp(3.8rem, 10.5vw, 7.6rem); line-height: 0.86; letter-spacing: -0.012em; margin-bottom: 1.6rem; }
+  .pitch { font-size: clamp(1.35rem, 2.5vw, 1.75rem); line-height: 1.32; max-width: 30ch; margin-bottom: 1.1rem; }
+  .hero-text p:not(.pitch) { max-width: 52ch; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.4rem 1.25rem 0.5rem; font-family: var(--cond); font-weight: 600; font-size: 1.3rem; line-height: 1; color: var(--ink); text-decoration: none; border: 2px solid var(--ink); }
+  .btn:hover { background: var(--panel); color: var(--ink); }
+  .btn--main { background: var(--ink); color: var(--panel); }
+  .btn--main:hover { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+
+  /* the receiving tag */
+  .tag-wrap { position: relative; justify-self: center; width: min(100%, 24rem); padding-top: 4.25rem; transform: rotate(2deg); filter: drop-shadow(0 14px 16px rgba(21, 32, 43, 0.16)); }
+  .string { position: absolute; top: 0; left: 50%; width: 9rem; height: 6rem; margin-left: -0.2rem; overflow: visible; }
+  .tag { position: relative; background: var(--manila); padding: 4.1rem 1.5rem 6.4rem; clip-path: polygon(20% 0, 80% 0, 100% 10%, 100% 100%, 0 100%, 0 10%); }
+  .hole { position: absolute; top: 1.35rem; left: 50%; width: 1.25rem; height: 1.25rem; margin-left: -0.625rem; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 0.5rem var(--manila-ring), 0 0 0 0.6rem #c9ab63; }
+  .tag-head { font-family: var(--cond); font-weight: 700; font-size: 1.5rem; line-height: 1.05; padding-bottom: 0.6rem; }
+  .tag dl { margin: 0; }
+  .tag dl div { display: grid; grid-template-columns: 4.9rem minmax(0, 1fr); gap: 0.6rem; padding: 0.45rem 0; border-top: 1px solid rgba(99, 75, 24, 0.38); }
+  .tag dt { font-family: var(--cond); font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--manila-ink); }
+  .tag dd { margin: 0; font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
+  .stamp { position: absolute; right: 1.3rem; bottom: 1.4rem; padding: 0.4rem 0.75rem 0.45rem; color: var(--stamp); border: 3px solid currentColor; outline: 1.5px solid currentColor; outline-offset: 2px; text-align: center; font-family: var(--cond); font-weight: 700; text-transform: uppercase; line-height: 1; opacity: 0.94; mix-blend-mode: multiply; filter: url(#ink); transform: rotate(-11deg); }
+  .stamp b { display: block; font-weight: 700; font-size: 2.15rem; letter-spacing: 0.07em; }
+  .stamp span { display: block; margin-top: 0.25rem; padding-top: 0.25rem; border-top: 2px solid currentColor; font-size: 0.92rem; letter-spacing: 0.14em; }
   @media (prefers-reduced-motion: no-preference) {
-    .name span { animation: drop 0.9s steps(8, end) both; }
-    .name span + span { animation-delay: 0.22s; }
-    .blink { animation: blink 1.5s steps(2, jump-none) infinite; }
-    .btn:hover .blink, .btn:focus-visible .blink { animation: none; }
+    .stamp { animation: stamp 0.32s cubic-bezier(0.25, 0.9, 0.35, 1.3) 0.7s both; }
   }
-  @keyframes drop { from { transform: translateY(-0.9em); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes blink { 50% { opacity: 0.4; } }
+  @keyframes stamp {
+    from { opacity: 0; transform: rotate(-11deg) scale(1.7); }
+    to   { opacity: 0.94; transform: rotate(-11deg) scale(1); }
+  }
 
-  /* the rest of the game */
-  .col { max-width: 54rem; margin-inline: auto; padding-inline: max(1rem, 4vw); }
-  .screen { padding-top: clamp(3rem, 8vw, 4.5rem); }
-  .screen h2 { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 1.5rem; font-family: var(--display); font-weight: 400; font-size: clamp(2.8rem, 8vw, 4rem); line-height: 1; text-shadow: 4px 4px 0 #6a2478; }
-  .screen h2::before { content: ""; width: 0.38em; height: 0.66em; background: var(--cursor) no-repeat center / contain; image-rendering: pixelated; }
-  .stack-wins > .win + .win { margin-top: 2.25rem; }
-  .about { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
-  .about p { margin: 0 !important; max-width: 62ch; }
+  /* sections */
+  .section { padding-top: clamp(3.5rem, 8vw, 5.5rem); }
+  .section > .wrap > h2 { font-size: clamp(2.5rem, 5.5vw, 3.5rem); padding-top: 1rem; border-top: 3px solid var(--ink); }
+  .intro { max-width: 60ch; margin-top: 0.9rem; color: var(--ink-2); }
 
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 0.35rem; color: var(--muted); }
-  .badge { display: inline-block; padding: 0.05rem 0.65rem 0.15rem; font-family: var(--display); font-size: 1.3rem; line-height: 1.25; border: 3px solid var(--night); }
-  .badge--live { background: var(--mint); color: #062c1b; }
-  .badge--wip  { background: var(--gold); color: #3a2a00; }
-  .badge--done { background: var(--cyan); color: #04303a; }
-  .win h3 { margin: 0.2rem 0 0.5rem; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.05; }
-  .win p { margin: 0 0 0.6rem; max-width: 62ch; }
-  .win ul { list-style: none; margin: 0.8rem 0 0; padding: 0; max-width: 64ch; }
-  .win li { position: relative; margin: 0.55rem 0; padding-left: 1.4rem; }
-  .win li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem; background: var(--gold); }
-  .org { color: var(--muted); }
-  .stack { margin: 1rem 0 0; color: var(--muted); font-size: 1.02rem; }
-  .stack + .stack { margin-top: 0.4rem; }
-  .cmds { display: flex; flex-wrap: wrap; gap: 0.15rem 1.75rem; margin: 0.9rem 0 0 !important; font-family: var(--display); font-size: 1.6rem; }
-  .cmds a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; }
+  /* project sheets */
+  .sheet { margin-top: 2rem; background: var(--panel); border: 1px solid var(--rule); }
+  .sheet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; padding: 1.15rem 1.5rem; border-bottom: 1px solid var(--rule); }
+  .sheet-head h3 { font-size: clamp(1.9rem, 4vw, 2.4rem); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; color: var(--ink-2); font-family: var(--cond); font-weight: 600; font-size: 1.15rem; }
+  .status { position: relative; display: inline-block; padding: 0.15rem 0.75rem 0.2rem 1.6rem; background: var(--manila); color: var(--ink); clip-path: polygon(0.7rem 0, 100% 0, 100% 100%, 0.7rem 100%, 0 50%); }
+  .status::before { content: ""; position: absolute; left: 0.75rem; top: 50%; width: 0.4rem; height: 0.4rem; margin-top: -0.2rem; border-radius: 50%; background: var(--panel); }
+  .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; }
+  .sheet-main { padding: 1.4rem 1.5rem 1.5rem; }
+  .sheet-main > p:first-child { max-width: 62ch; }
+  .sheet ul { margin: 1rem 0 0; padding-left: 1.15rem; max-width: 66ch; }
+  .sheet li { margin-top: 0.45rem; padding-left: 0.2rem; }
+  .sheet li::marker { color: var(--ink-2); }
+  .built { margin-top: 1.1rem; color: var(--ink-2); font-size: 1rem; }
+  .built b { font-weight: 600; color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; }
+  .links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--cond); font-weight: 600; font-size: 1.25rem; }
+  .results { margin: 0; padding: 1.4rem 1.5rem 1.5rem; background: var(--panel-2); border-left: 1px solid var(--rule); }
+  .results div + div { margin-top: 1.3rem; }
+  .results dt { font-family: var(--cond); font-weight: 700; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .results dd { margin: 0.3rem 0 0; font-size: 0.98rem; line-height: 1.42; color: var(--ink-2); }
+  .also { margin-top: 1.75rem; max-width: 66ch; color: var(--ink-2); }
+  .also b { color: var(--ink); font-weight: 600; }
 
-  .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: 1.75rem; margin: 0; }
-  .items .win { margin: 0; padding: 1.1rem 1.25rem 1.25rem; }
-  .items dt { font-family: var(--display); font-size: 1.9rem; line-height: 1.05; color: var(--gold); margin-bottom: 0.35rem; }
-  .items dd { margin: 0; }
+  /* how I build */
+  .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 4rem); margin-top: 2rem; }
+  .rules h3 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+  .rules p { max-width: 46ch; }
 
-  .menu { list-style: none; margin: 1.1rem 0 0; padding: 0; }
-  .win .menu li { margin: 0; padding: 0; }
-  .win .menu li::before { content: none; }
-  .menu a { display: flex; align-items: center; gap: 0.7rem; min-height: 3.5rem; padding: 0.4rem 0.6rem; color: var(--cream); text-decoration: none; border-top: 3px dotted rgba(246,241,225,0.28); flex-wrap: wrap; }
-  .menu li:first-child a { border-top: 0; }
-  .menu a::before { opacity: 0.55; align-self: center; width: 0.55rem; height: 0.95rem; }
-  .menu a:hover, .menu a:focus-visible { background: rgba(255,255,255,0.1); }
-  .menu a:hover::before, .menu a:focus-visible::before { opacity: 1; }
-  .menu b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--gold); min-width: 6.5rem; }
-  .menu span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; text-decoration-color: rgba(246,241,225,0.45); overflow-wrap: anywhere; }
+  /* experience */
+  .timeline { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .timeline > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.4rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+  .timeline > li:first-child { border-top: 0; padding-top: 0.25rem; }
+  .when { font-family: var(--cond); font-weight: 600; font-size: 1.2rem; color: var(--ink-2); padding-top: 0.2rem; }
+  .timeline h3 { font-size: 1.75rem; }
+  .org { margin-top: 0.3rem; font-weight: 600; }
+  .timeline p + p { margin-top: 0.6rem; max-width: 66ch; }
 
-  footer { padding: 4rem 0 3.5rem; text-align: center; color: var(--muted); }
-  footer p { margin: 0; }
-  footer .thanks { font-family: var(--display); font-size: 2rem; color: var(--gold); margin-bottom: 0.3rem; }
+  /* skills */
+  .skills { margin: 2rem 0 0; }
+  .skills div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 2rem; padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+  .skills div:first-child { border-top: 0; padding-top: 0; }
+  .skills dt { font-family: var(--cond); font-weight: 700; font-size: 1.3rem; }
+  .skills dd { margin: 0; max-width: 66ch; }
 
-  @media (max-width: 34rem) {
-    .who { display: none; }
-    .moon { top: 0.7rem; right: 0.9rem; width: 2.6rem; }
-    .title-in { padding-top: 3.9rem; }
-    nav { margin-inline: auto; justify-content: center; }
-    nav { gap: 0 0.6rem; }
-    nav a { font-size: 1.45rem; padding-inline: 0.1rem; }
-    nav a::before { display: none; }
-    .btn { width: 100%; justify-content: center; }
-    .menu b { min-width: 0; flex-basis: 100%; }
-    .menu a::before { display: none; }
+  /* contact */
+  .contact p { max-width: 56ch; margin-top: 0.9rem; }
+  .email { display: inline-block; margin-top: 1.4rem; font-family: var(--cond); font-weight: 700; font-size: clamp(1.8rem, 6vw, 3.2rem); line-height: 1.05; overflow-wrap: anywhere; }
+  .contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin: 1.2rem 0 0; padding: 0; }
+  .contact li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--cond); font-weight: 600; font-size: 1.3rem; }
+
+  footer { margin-top: clamp(4rem, 9vw, 6rem); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 1rem; }
+
+  @media (max-width: 56rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .tag-wrap { justify-self: start; margin-left: 0.5rem; }
+    .sheet-body { grid-template-columns: minmax(0, 1fr); }
+    .results { order: -1; border-left: 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.2rem 1.5rem; }
+    .results div + div { margin-top: 0; }
+  }
+  @media (max-width: 40rem) {
+    body { font-size: 1.0625rem; }
+    .brand { display: none; }
+    .top .wrap { justify-content: flex-start; min-height: 3.5rem; }
+    .top ul { gap: 0.1rem 1rem; }
+    .top li a { font-size: 1.12rem; }
+    .top li a.pdf { padding: 0 0.6rem; }
+    .pdf-word { display: none; }
+    .rules { grid-template-columns: minmax(0, 1fr); }
+    .timeline > li, .skills div { grid-template-columns: minmax(0, 1fr); }
+    .sheet-head, .sheet-main, .results { padding-inline: 1.1rem; }
+    .btn { flex: 1 1 100%; }
+    .tag-wrap { width: min(100%, 21.5rem); margin-left: 0.25rem; }
+  }
+  @media (max-width: 22rem) {
+    .top ul { gap: 0.1rem 0.75rem; }
+    .top li a { font-size: 1.02rem; }
   }
 </style>
 </head>
-<body id="top">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hud">
-  <div class="in">
-    <a class="who" href="#top">Ashanti Cocroft</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.25 1.4" result="grain"/>
+    <feComposite in="SourceGraphic" in2="grain" operator="in"/>
+  </filter>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main">Ashanti Cocroft</a>
     <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="pdf" href="Ashanti_Cocroft_Resume.pdf">Resume<span class="pdf-word">&nbsp;(PDF)</span></a></li>
+      </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="title" aria-labelledby="name">
-    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><defs><pattern id="d1" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 136)"><rect width="8" height="8" fill="#25104f"/><rect x="8" y="8" width="8" height="8" fill="#25104f"/></pattern><pattern id="d2" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 288)"><rect width="8" height="8" fill="#3d1a66"/><rect x="8" y="8" width="8" height="8" fill="#3d1a66"/></pattern><pattern id="d3" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 416)"><rect width="8" height="8" fill="#6a2478"/><rect x="8" y="8" width="8" height="8" fill="#6a2478"/></pattern><pattern id="d4" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 528)"><rect width="8" height="8" fill="#a63a7c"/><rect x="8" y="8" width="8" height="8" fill="#a63a7c"/></pattern><pattern id="d5" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 624)"><rect width="8" height="8" fill="#d9566f"/><rect x="8" y="8" width="8" height="8" fill="#d9566f"/></pattern><pattern id="d6" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 704)"><rect width="8" height="8" fill="#f98a5c"/><rect x="8" y="8" width="8" height="8" fill="#f98a5c"/></pattern></defs><rect x="0" y="0" width="1600" height="152" fill="#160c3a"/><rect x="0" y="152" width="1600" height="152" fill="#25104f"/><rect x="0" y="304" width="1600" height="128" fill="#3d1a66"/><rect x="0" y="432" width="1600" height="112" fill="#6a2478"/><rect x="0" y="544" width="1600" height="96" fill="#a63a7c"/><rect x="0" y="640" width="1600" height="80" fill="#d9566f"/><rect x="0" y="720" width="1600" height="180" fill="#f98a5c"/><rect x="0" y="136" width="1600" height="16" fill="url(#d1)"/><rect x="0" y="288" width="1600" height="16" fill="url(#d2)"/><rect x="0" y="416" width="1600" height="16" fill="url(#d3)"/><rect x="0" y="528" width="1600" height="16" fill="url(#d4)"/><rect x="0" y="624" width="1600" height="16" fill="url(#d5)"/><rect x="0" y="704" width="1600" height="16" fill="url(#d6)"/><path fill="#fff6dc" fill-opacity=".9" d="M924 448h4v4h-4zM1596 244h4v4h-4zM1048 248h4v4h-4zM380 56h4v4h-4zM288 52h4v4h-4zM808 236h4v4h-4zM28 432h4v4h-4zM948 172h4v4h-4zM172 240h4v4h-4zM832 288h4v4h-4zM1552 124h4v4h-4zM60 40h4v4h-4zM32 440h4v4h-4zM436 112h4v4h-4zM104 248h4v4h-4zM1448 208h4v4h-4zM1380 144h4v4h-4zM836 396h4v4h-4zM272 132h4v4h-4zM20 36h4v4h-4zM996 96h4v4h-4zM384 236h4v4h-4zM1212 160h4v4h-4zM1232 336h4v4h-4zM528 12h4v4h-4zM672 432h4v4h-4zM1228 196h4v4h-4zM928 72h4v4h-4zM988 432h4v4h-4zM788 100h4v4h-4zM1248 132h4v4h-4zM324 384h4v4h-4zM1132 108h4v4h-4zM792 456h4v4h-4zM220 24h4v4h-4zM520 128h4v4h-4zM800 136h4v4h-4zM1220 256h4v4h-4zM356 480h4v4h-4zM1144 340h4v4h-4zM1256 44h4v4h-4zM548 216h4v4h-4zM752 276h4v4h-4zM268 52h4v4h-4zM920 176h4v4h-4zM1412 272h4v4h-4zM36 248h4v4h-4zM1432 164h4v4h-4zM40 312h4v4h-4zM984 40h4v4h-4zM652 76h4v4h-4zM152 236h4v4h-4zM1508 28h4v4h-4zM1508 384h4v4h-4zM852 488h4v4h-4zM1356 200h4v4h-4zM524 456h4v4h-4zM676 204h4v4h-4zM1420 304h4v4h-4zM944 436h4v4h-4zM1060 392h4v4h-4zM44 124h4v4h-4zM228 260h4v4h-4zM1348 476h4v4h-4zM20 196h4v4h-4z"/><path fill="#9fd0ff" fill-opacity=".9" d="M1200 104h8v8h-8zM1420 332h8v8h-8zM1260 340h8v8h-8zM120 24h8v8h-8zM492 312h8v8h-8zM400 272h8v8h-8zM600 260h8v8h-8zM168 368h8v8h-8zM220 212h8v8h-8zM592 204h8v8h-8zM1156 328h8v8h-8zM636 176h8v8h-8zM1496 400h8v8h-8zM1316 204h8v8h-8zM860 116h8v8h-8zM40 112h8v8h-8zM84 80h8v8h-8zM148 44h8v8h-8zM1192 332h8v8h-8zM636 472h8v8h-8zM160 220h8v8h-8zM140 72h8v8h-8zM416 388h8v8h-8zM120 28h8v8h-8zM284 308h8v8h-8zM696 188h8v8h-8zM968 468h8v8h-8zM1020 300h8v8h-8zM24 316h8v8h-8zM184 332h8v8h-8zM632 312h8v8h-8z"/><path fill="#ffe9a8" fill-opacity=".85" d="M1424 120h8v8h-8zM1416 120h8v8h-8zM1432 120h8v8h-8zM1424 112h8v8h-8zM1424 128h8v8h-8zM1400 152h8v8h-8zM1392 152h8v8h-8zM1408 152h8v8h-8zM1400 144h8v8h-8zM1400 160h8v8h-8z"/><path fill="#7a2a8a" d="M-16 712h96v188h-96zM80 712h72v188h-72zM152 712h64v188h-64zM160 696h48v16h-48zM216 688h64v212h-64zM280 704h64v196h-64zM288 688h48v16h-48zM344 712h64v188h-64zM408 768h72v132h-72zM416 744h56v24h-56zM480 776h64v124h-64zM544 744h80v156h-80zM552 736h64v8h-64zM624 760h64v140h-64zM632 736h48v24h-48zM688 760h64v140h-64zM696 736h48v24h-48zM752 760h96v140h-96zM760 752h80v8h-80zM848 744h72v156h-72zM856 728h56v16h-56zM920 704h56v196h-56zM976 696h88v204h-88zM984 672h72v24h-72zM1064 768h80v132h-80zM1144 696h64v204h-64zM1208 744h56v156h-56zM1216 720h40v24h-40zM1264 744h48v156h-48zM1272 736h32v8h-32zM1312 712h56v188h-56zM1320 696h40v16h-40zM1368 776h80v124h-80zM1448 760h80v140h-80zM1528 736h56v164h-56zM1584 712h88v188h-88zM1592 688h72v24h-72z"/><path fill="#120a2b" d="M-16 752h96v148h-96zM-8 744h80v8h-80zM80 776h48v124h-48zM88 768h32v8h-32zM128 752h48v148h-48zM136 728h32v24h-32zM176 760h56v140h-56zM184 736h40v24h-40zM232 784h72v116h-72zM240 760h56v24h-56zM304 768h96v132h-96zM312 752h80v16h-80zM400 808h72v92h-72zM408 792h56v16h-56zM472 800h64v100h-64zM480 776h48v24h-48zM536 752h88v148h-88zM544 736h72v16h-72zM624 800h88v100h-88zM712 768h64v132h-64zM776 760h48v140h-48zM784 744h32v16h-32zM824 808h96v92h-96zM920 784h88v116h-88zM1008 800h96v100h-96zM1104 736h96v164h-96zM1112 720h80v16h-80zM1200 816h80v84h-80zM1280 736h96v164h-96zM1376 808h104v92h-104zM1384 784h88v24h-88zM1480 816h72v84h-72zM1488 808h56v8h-56zM1552 736h48v164h-48zM1560 720h32v16h-32zM1600 792h88v108h-88z"/><path fill="#120a2b" d="M200 704h8v32h-8zM264 712h8v48h-8zM352 704h8v48h-8zM744 744h8v24h-8zM1152 680h8v40h-8zM1240 792h8v24h-8zM1512 776h8v32h-8zM1576 696h8v24h-8z"/><path fill="#ffd447" d="M40 792h8v8h-8zM40 816h8v8h-8zM104 816h8v8h-8zM104 840h8v8h-8zM136 768h8v8h-8zM152 768h8v8h-8zM200 824h8v8h-8zM240 800h8v8h-8zM240 848h8v8h-8zM376 784h8v8h-8zM328 808h8v8h-8zM344 808h8v8h-8zM312 832h8v8h-8zM328 832h8v8h-8zM344 832h8v8h-8zM360 832h8v8h-8zM408 824h8v8h-8zM440 824h8v8h-8zM456 824h8v8h-8zM480 816h8v8h-8zM496 816h8v8h-8zM496 840h8v8h-8zM544 768h8v8h-8zM576 768h8v8h-8zM592 768h8v8h-8zM544 792h8v8h-8zM560 792h8v8h-8zM576 816h8v8h-8zM544 840h8v8h-8zM664 816h8v8h-8zM664 840h8v8h-8zM680 840h8v8h-8zM696 840h8v8h-8zM720 784h8v8h-8zM752 784h8v8h-8zM720 808h8v8h-8zM736 832h8v8h-8zM800 800h8v8h-8zM784 848h8v8h-8zM864 824h8v8h-8zM944 800h8v8h-8zM992 800h8v8h-8zM976 824h8v8h-8zM1064 816h8v8h-8zM1032 840h8v8h-8zM1064 840h8v8h-8zM1080 840h8v8h-8zM1144 776h8v8h-8zM1112 800h8v8h-8zM1144 800h8v8h-8zM1176 800h8v8h-8zM1144 824h8v8h-8zM1160 848h8v8h-8zM1288 752h8v8h-8zM1336 752h8v8h-8zM1336 776h8v8h-8zM1304 824h8v8h-8zM1352 824h8v8h-8zM1288 848h8v8h-8zM1320 848h8v8h-8zM1432 824h8v8h-8zM1448 824h8v8h-8zM1464 824h8v8h-8zM1464 848h8v8h-8zM1520 832h8v8h-8zM1560 752h8v8h-8zM1560 776h8v8h-8zM1576 776h8v8h-8zM1576 848h8v8h-8zM1608 808h8v8h-8zM1624 808h8v8h-8zM1608 832h8v8h-8zM1640 832h8v8h-8z"/><path fill="#ff4fa3" d="M200 696h8v8h-8zM264 704h8v8h-8zM352 696h8v8h-8zM744 736h8v8h-8zM1152 672h8v8h-8zM1240 784h8v8h-8zM1512 768h8v8h-8zM1576 688h8v8h-8z"/></svg>
-    <svg class="moon" viewBox="0 0 15 15" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff2c2" d="M0 6h1v1h-1zM0 7h1v1h-1zM0 8h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM4 13h1v1h-1zM5 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM6 13h1v1h-1zM7 0h1v1h-1zM7 1h1v1h-1zM7 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM8 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM13 4h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1z"/><path fill="#e8d795" d="M6 14h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM9 11h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM10 10h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1zM10 13h1v1h-1zM11 9h1v1h-1zM11 10h1v1h-1zM11 11h1v1h-1zM11 12h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1z"/><path fill="#e8d795" d="M4 5h1v1h-1zM5 5h1v1h-1zM8 3h1v1h-1zM9 9h1v1h-1zM3 9h1v1h-1zM7 8h1v1h-1z"/></svg>
-    <div class="title-in">
-      <h1 class="name" id="name"><span>Ashanti</span> <span>Cocroft</span></h1>
-      <p class="lead">I build web apps and keep production systems running.</p>
-      <div class="win dialog">
-        <p><span class="badge badge--live">Open to work</span> Entry-level software and systems roles anywhere in the US. I'm willing to relocate.</p>
-      </div>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Ashanti<br>Cocroft</h1>
+      <p class="pitch">I'm a software engineer, and I build back ends that hold up.</p>
+      <p>The database refuses bad data, the tests run on every push, and I measure a query before I tune it. My day job is receiving at an aerospace plant, where every part gets checked in, traced, and released for inspection. I build software the same way, so everything below is open for inspection too.</p>
       <p class="actions">
-        <a class="btn" id="start" href="#projects"><span class="cur" aria-hidden="true"></span><span class="blink">Press start</span></a>
-        <a class="btn btn--ghost" href="Ashanti_Cocroft_Resume.pdf">Download resume (PDF)</a>
+        <a class="btn btn--main" href="Ashanti_Cocroft_Resume.pdf">Download my resume</a>
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn" href="mailto:ashanticocroft23@gmail.com">Email me</a>
       </p>
-      <button class="sound" id="sound" type="button">Sound: on</button>
+    </div>
+
+    <aside class="tag-wrap" aria-label="Quick facts">
+      <svg class="string" viewBox="0 0 144 96" aria-hidden="true" focusable="false"><path d="M3 92 C 10 55, 40 30, 140 -6" fill="none" stroke="#8a7a5a" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="tag">
+        <span class="hole" aria-hidden="true"></span>
+        <p class="tag-head">Software engineer, entry level</p>
+        <dl>
+          <div><dt>From</dt><dd>Sumrall, Mississippi</dd></div>
+          <div><dt>Ship to</dt><dd>Anywhere. Open to relocation and on-site work</dd></div>
+          <div><dt>Built with</dt><dd>Python, SQL, PostgreSQL, FastAPI, Docker, AWS, GitHub Actions</dd></div>
+          <div><dt>Tested</dt><dd>65 automated tests across two back ends</dd></div>
+          <div><dt>Degree</dt><dd>B.S. Software Engineering, Mississippi State, 2025</dd></div>
+        </dl>
+        <p class="stamp"><b>Released</b><span>for inspection</span></p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section" id="projects" aria-labelledby="h-projects">
+    <div class="wrap">
+      <h2 id="h-projects">Projects</h2>
+      <p class="intro">Three systems I planned, built, and tested myself. Every number here comes straight from the code or the test output, and all of the code is on GitHub.</p>
+
+      <article class="sheet" aria-labelledby="p-helpdesk">
+        <div class="sheet-head">
+          <h3 id="p-helpdesk">IT Helpdesk Ticket System</h3>
+          <p class="meta"><span class="status">Finished</span><span>Nov to Dec 2026</span></p>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-main">
+            <p>A ticketing back end for a school district helpdesk, based on what I saw as a district IT intern. It tracks people, devices, tickets, and comments, and the business rules live inside PostgreSQL itself, so bad data gets rejected no matter which app sends it.</p>
+            <ul>
+              <li>Six rules enforced with CHECK and UNIQUE constraints and a partial unique index, so a device can never have two open tickets at once.</li>
+              <li>Six foreign keys, each with its own ON DELETE choice (CASCADE, RESTRICT, or SET NULL), so ticket history survives when staff or devices change.</li>
+              <li>A script that tries to break every rule and confirms the database refuses each one by constraint name.</li>
+              <li>Reports for overdue tickets, technician workload, resolution time, and repeat-offender devices, built with multi-table joins, GROUP BY, and a CTE with RANK() that keeps ties.</li>
+              <li>A multi-stage Docker image that runs as a non-root user, started by Docker Compose only after the database passes its healthcheck.</li>
+            </ul>
+            <p class="built"><b>Built with</b> Python, FastAPI, PostgreSQL 16, Docker Compose, pytest, GitHub Actions</p>
+            <p class="links">
+              <a href="https://github.com/AshantiC22/it-helpdesk-api">Read the code</a>
+              <a href="https://github.com/AshantiC22/it-helpdesk-api/blob/main/docs/performance.md">Read the performance notes</a>
+            </p>
+          </div>
+          <dl class="results" aria-label="Measured results">
+            <div><dt>0.17 ms</dt><dd>Overdue report on 100,000+ tickets, down from 65 ms. A partial index means Postgres reads 20 rows instead of 59,556.</dd></div>
+            <div><dt>13 tests</dt><dd>Run by GitHub Actions on every push and pull request.</dd></div>
+            <div><dt>16 endpoints</dt><dd>A FastAPI REST API, including a health check that also checks the database.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="sheet" aria-labelledby="p-premiere">
+        <div class="sheet-head">
+          <h3 id="p-premiere">Same-Day Home Premiere</h3>
+          <p class="meta"><span class="status">Payments in progress</span><span>Oct 2026 to now</span></p>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-main">
+            <p>A pay-per-view platform for films that wouldn't fill a theater, where the theater still earns a share of every ticket. The server decides who gets to watch, not the browser.</p>
+            <ul>
+              <li>A playback gate that lets a viewer in only when they're logged in, holding a paid ticket, and inside the viewing window, with the server's clock making the call.</li>
+              <li>Argon2 password hashing, HttpOnly SameSite session cookies, a 15-minute lockout after 5 failed logins, role-based access control, and an audit log of every admin action.</li>
+              <li>Seven PostgreSQL tables with five CHECK constraints and a partial unique index that blocks duplicate purchases. Money is stored as integer cents, times in UTC, and the schema is versioned with Alembic.</li>
+              <li>Planned before any code: a scope, system design, six decision records, and a seven-slice build plan where every slice ends in a "done when" test.</li>
+              <li>A React and TypeScript front end, over 3,000 lines, with ARIA labels, reduced-motion support, and phone layouts.</li>
+            </ul>
+            <p class="built"><b>Built with</b> Python, FastAPI, PostgreSQL 16, SQLAlchemy 2, Alembic, Docker, pytest, React, TypeScript</p>
+            <p class="links">
+              <a href="https://github.com/AshantiC22/same-day-home-premiere">Read the code</a>
+              <a href="https://github.com/AshantiC22/same-day-home-premiere/tree/main/docs">Read the design docs</a>
+            </p>
+          </div>
+          <dl class="results" aria-label="Measured results">
+            <div><dt>52 tests</dt><dd>pytest on a separate test database, written first for new routes.</dd></div>
+            <div><dt>13 endpoints</dt><dd>Accounts, the movie catalog, admin tools, and video delivery.</dd></div>
+            <div><dt>7 statuses</dt><dd>The playback gate answers with a different HTTP status for each reason it says no.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="sheet" aria-labelledby="p-villain">
+        <div class="sheet-head">
+          <h3 id="p-villain">Villain Culture</h3>
+          <p class="meta"><span class="status">Paused for a redesign</span><span>2026</span></p>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-main">
+            <p>The online store for my clothing brand: a React front end on a serverless AWS back end that took real customer orders and payments in production. The storefront is paused while I redesign it.</p>
+            <ul>
+              <li>Eight Node.js REST functions on AWS Lambda for payments, inventory, orders, email, and the waitlist, with input validation, error handling, and CloudWatch logging to trace production issues.</li>
+              <li>Admin tools for live inventory: stock tracking, low-stock alerts, and inline editing.</li>
+              <li>Stripe payments, so card data never touches my server, in line with PCI DSS.</li>
+              <li>Faster pages through lazy loading, code splitting, and caching.</li>
+            </ul>
+            <p class="built"><b>Built with</b> React, Node.js, AWS Lambda, API Gateway, DynamoDB, S3, CloudFront, Stripe, GitHub Actions</p>
+            <p class="links">
+              <a href="https://vllnculture.com">Visit vllnculture.com</a>
+              <a href="https://github.com/AshantiC22/villain-society">Read the code</a>
+            </p>
+          </div>
+          <dl class="results" aria-label="Measured results">
+            <div><dt>Real orders</dt><dd>Processed customer orders and Stripe payments in production.</dd></div>
+            <div><dt>Under 2 min</dt><dd>From git push to deployed, through a GitHub Actions pipeline.</dd></div>
+            <div><dt>90% smaller</dt><dd>Video assets after compression.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <p class="also"><b>Also built:</b> a website for Garner Lumley Electric Supply, a commercial client, plus fixing their domain, DNS, and hosting problems.</p>
     </div>
   </section>
 
-  <div class="col">
-
-    <div class="win about">
-      <p>I graduated from Mississippi State University with a degree in Software Engineering. I built an online store that takes real orders, and I support the network and systems at a school district.</p>
+  <section class="section" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <h2 id="h-how">How I build</h2>
+      <div class="rules">
+        <div>
+          <h3>Rules live in the database</h3>
+          <p>If a device can't have two open tickets, PostgreSQL should refuse the second one, no matter which app sends it. The app checks too, but the database gets the last word.</p>
+        </div>
+        <div>
+          <h3>Measure, then tune</h3>
+          <p>I read the query plan with EXPLAIN ANALYZE before I add an index, then measure again to prove it helped. Guessing isn't tuning.</p>
+        </div>
+        <div>
+          <h3>Every push gets tested</h3>
+          <p>On my helpdesk API, GitHub Actions builds the containers and runs every test on each push. If the check is red, the work isn't done.</p>
+        </div>
+        <div>
+          <h3>Plan it on paper first</h3>
+          <p>Scope, data model, and decision records come before code, so the reason behind each choice is written down for whoever works on it next.</p>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <section class="screen" id="projects" aria-labelledby="h-projects">
-      <h2 id="h-projects">Projects</h2>
-      <div class="stack-wins">
-
-        <article class="win">
-          <p class="meta"><span class="badge badge--live">Live in production</span><span>2026</span></p>
-          <h3>Villain Culture</h3>
-          <p>An online store with a React front end and a serverless AWS backend. It processes real customer orders.</p>
-          <ul>
-            <li>Wrote 8 REST API functions in Node.js for payments, inventory, orders, email and waitlist management, with error handling and CloudWatch logging to trace production issues.</li>
-            <li>Built admin tools for real-time inventory: stock tracking, low-stock alerts and inline editing.</li>
-            <li>Set up a GitHub Actions pipeline that deploys each change in under 2 minutes, and improved performance with lazy loading, code splitting and caching, including a 90% reduction in video asset size.</li>
-            <li>Integrated Stripe payments so card data never touches the server, in line with PCI DSS requirements.</li>
-          </ul>
-          <p class="stack">Built with React, Node.js, AWS Lambda, API Gateway, DynamoDB, Stripe and GitHub Actions.</p>
-          <p class="cmds">
-            <a href="https://vllnculture.com">Visit vllnculture.com</a>
-            <a href="https://github.com/AshantiC22/villain-society">Read the code</a>
-          </p>
-        </article>
-
-        <article class="win">
-          <p class="meta"><span class="badge badge--wip">In progress</span><span>2026</span></p>
-          <h3>Same-Day Home Premiere</h3>
-          <p>A pay-per-view platform that unlocks a movie for paying home viewers at its premiere time. I'm building the database first, then the API.</p>
-          <ul>
-            <li>Wrote the requirements and a technical design: a nine-table PostgreSQL data model, a REST API and a server-side access check.</li>
-            <li>Set up PostgreSQL 16 in Docker, wrote SQL tables with keys, CHECK rules and indexes, and built six SQLAlchemy models.</li>
-            <li>A partial unique index stops a viewer from buying the same premiere twice, and Alembic migrations track every schema change.</li>
-            <li>A re-runnable seed script creates premieres in four states: scheduled, live, ended and cancelled.</li>
-            <li>Six pytest tests run against a separate test database and prove it rejects negative prices, invalid statuses and duplicate purchases.</li>
-          </ul>
-          <p class="stack">Built with PostgreSQL 16, Docker, Python, SQLAlchemy, Alembic and pytest.</p>
-          <p class="stack">Next: FastAPI for accounts and the movie catalog, then Stripe payments and the premiere countdown.</p>
-          <p class="cmds">
-            <a href="https://github.com/AshantiC22/same-day-home-premiere/tree/main/docs">Read the design docs</a>
-            <a href="https://github.com/AshantiC22/same-day-home-premiere">Read the code</a>
-          </p>
-        </article>
-
-        <article class="win">
-          <p class="meta"><span class="badge badge--done">Delivered for a client</span><span>2026</span></p>
-          <h3>Garner Lumley Electric Supply</h3>
-          <p>A production website for a commercial client, built with HTML and CSS. I also resolved domain, DNS and hosting configuration problems across platforms.</p>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="screen" id="experience" aria-labelledby="h-experience">
+  <section class="section" id="experience" aria-labelledby="h-experience">
+    <div class="wrap">
       <h2 id="h-experience">Experience</h2>
-      <div class="stack-wins">
+      <ol class="timeline">
+        <li>
+          <p class="when">Aug 2026 to now</p>
+          <div>
+            <h3>Shipping and Receiving Technician</h3>
+            <p class="org">Linde PG Technologies, a GE Aerospace joint venture in Ellisville, MS</p>
+            <p>I check in two truck deliveries a day, 60 to 120 parts, in Oracle by ship ID, plant ID, part number, and quantity, so every part is traceable and released to the floor for inspection. At night I invoice outgoing shipments and make sure each bill matches what actually shipped.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2025 to Aug 2026</p>
+          <div>
+            <h3>Systems and Network Administrator Intern</h3>
+            <p class="org">Lamar County School District, Lamar County, MS</p>
+            <p>Supported a live district network that staff and students used every day: TCP/IP, DHCP, DNS, and firewall management. I troubleshot problems from the first report to the confirmed fix, logged every one in the ticketing system, and wrote scripts to automate repetitive setup work.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Dec 2025</p>
+          <div>
+            <h3>B.S. Software Engineering</h3>
+            <p class="org">Mississippi State University, Starkville, MS</p>
+            <p>Dean's Scholar, Fall 2025. Coursework included Data Structures and Analysis of Algorithms, Operating Systems, Systems Programming, Computer Organization, Software Architecture and Design, and Software Testing and QA.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-        <article class="win">
-          <p class="meta"><span>2025 to now</span></p>
-          <h3>Systems and Network Administrator Intern</h3>
-          <p class="org">Lamar County School District, Lamar County, MS</p>
-          <ul>
-            <li>Support IT operations in a live production environment: TCP/IP networking, DHCP, DNS and firewall management.</li>
-            <li>Troubleshoot hardware, software and connectivity issues, track each one in a ticketing system, document every resolution and write scripts to automate repetitive tasks.</li>
-            <li>Explain solutions in plain language to non-technical staff and follow up until each issue is resolved.</li>
-          </ul>
-        </article>
-
-        <article class="win">
-          <p class="meta"><span>Aug 2026 to now</span></p>
-          <h3>Operator Technician</h3>
-          <p class="org">Linde PG Technologies (GE Aerospace JV), Ellisville, MS</p>
-          <ul>
-            <li>Complete production and quality documentation accurately and escalate non-conformances through proper reporting.</li>
-            <li>Inspect aerospace parts against engineering standards, Product Manufacturing Instructions and Job Safety Analyses.</li>
-          </ul>
-        </article>
-
-        <article class="win">
-          <p class="meta"><span>December 2025</span></p>
-          <h3>Bachelor of Science in Software Engineering</h3>
-          <p class="org">Mississippi State University, Starkville, MS</p>
-          <p>Coursework: Operating Systems, Computer Networks, Databases, Software Design, Data Structures and Algorithms.</p>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="screen" id="skills" aria-labelledby="h-skills">
+  <section class="section" id="skills" aria-labelledby="h-skills">
+    <div class="wrap">
       <h2 id="h-skills">Skills</h2>
-      <dl class="items">
-        <div class="win"><dt>Languages</dt><dd>JavaScript (ES6+), Python, SQL, HTML5, CSS3</dd></div>
-        <div class="win"><dt>Web and data</dt><dd>Node.js, React, React Router, Tailwind CSS, Vite, REST API design, PostgreSQL, SQLAlchemy, Alembic, DynamoDB</dd></div>
-        <div class="win"><dt>Cloud and DevOps</dt><dd>AWS (Lambda, API Gateway, S3, CloudFront, DynamoDB, IAM, CloudWatch, Route 53), Docker, Git, GitHub Actions, CI/CD</dd></div>
-        <div class="win"><dt>Testing and debugging</dt><dd>pytest, debugging, CloudWatch logging</dd></div>
-        <div class="win"><dt>Systems and networking</dt><dd>TCP/IP, DHCP, DNS, firewall management, ticketing systems, scripting</dd></div>
-        <div class="win"><dt>AI tools</dt><dd>Claude, GitHub Copilot</dd></div>
-        <div class="win"><dt>Learning now</dt><dd>FastAPI, Linux command line</dd></div>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, SQL, TypeScript, JavaScript, HTML, CSS</dd></div>
+        <div><dt>Back end</dt><dd>FastAPI, Pydantic, SQLAlchemy 2, Alembic, Node.js, REST API design, serverless functions on AWS Lambda</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL 16, schema design, constraints and foreign keys, partial indexes, EXPLAIN ANALYZE, CTEs, window functions, DynamoDB</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, multi-stage builds, Docker Compose, GitHub Actions CI/CD, Git, Linux shell, AWS (Lambda, API Gateway, S3, CloudFront, IAM, CloudWatch, Route 53)</dd></div>
+        <div><dt>Testing and security</dt><dd>pytest, test-driven development, isolated test databases, Argon2, secure session cookies, role-based access control, audit logging, Stripe</dd></div>
+        <div><dt>Front end</dt><dd>React, TypeScript, Vite, Tailwind CSS, accessibility</dd></div>
+        <div><dt>Systems</dt><dd>TCP/IP, DHCP, DNS, firewalls, ticketing systems, Oracle</dd></div>
       </dl>
-    </section>
+    </div>
+  </section>
 
-    <section class="screen" id="contact" aria-labelledby="h-contact">
+  <section class="section contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
       <h2 id="h-contact">Contact</h2>
-      <div class="win">
-        <p>I'm looking for an entry-level software or systems role. Email is the fastest way to reach me.</p>
-        <ul class="menu">
-          <li><a href="mailto:ashanticocroft23@gmail.com"><b>Email</b><span>ashanticocroft23@gmail.com</span></a></li>
-          <li><a href="https://www.linkedin.com/in/ashanticocroft"><b>LinkedIn</b><span>linkedin.com/in/ashanticocroft</span></a></li>
-          <li><a href="https://github.com/AshantiC22"><b>GitHub</b><span>github.com/AshantiC22</span></a></li>
-          <li><a href="Ashanti_Cocroft_Resume.pdf"><b>Resume</b><span>Download the PDF</span></a></li>
-        </ul>
-      </div>
-    </section>
-
-  </div>
+      <p>I'm looking for an entry-level software engineering role, and I'll relocate for the right team. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:ashanticocroft23@gmail.com">ashanticocroft23@gmail.com</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ashanticocroft">LinkedIn</a></li>
+        <li><a href="https://github.com/AshantiC22">GitHub</a></li>
+        <li><a href="Ashanti_Cocroft_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <p class="thanks">Thanks for playing.</p>
-  <p>&copy; 2026 Ashanti Cocroft</p>
+  <div class="wrap">&copy; 2026 Ashanti Cocroft. Sumrall, Mississippi.</div>
 </footer>
-
-<script>
-/* Sound: a short original chiptune arpeggio, played only when the visitor presses Press start and sound is on. */
-(function () {
-  var btn = document.getElementById('sound'), start = document.getElementById('start'), on = true;
-  btn.addEventListener('click', function () {
-    on = !on;
-    btn.textContent = on ? 'Sound: on' : 'Sound: off';
-  });
-  start.addEventListener('click', function () {
-    if (!on) return;
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      var c = new AC(), t = c.currentTime + 0.02, master = c.createGain();
-      master.gain.value = 0.05;
-      master.connect(c.destination);
-      [[523.25, 0, 0.07], [659.25, 0.08, 0.07], [783.99, 0.16, 0.07], [1046.5, 0.24, 0.24]].forEach(function (n) {
-        var o = c.createOscillator(), e = c.createGain();
-        o.type = 'square';
-        o.frequency.value = n[0];
-        e.gain.setValueAtTime(1, t + n[1]);
-        e.gain.exponentialRampToValueAtTime(0.001, t + n[1] + n[2] + 0.05);
-        o.connect(e); e.connect(master);
-        o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.06);
-      });
-      setTimeout(function () { try { c.close(); } catch (e) {} }, 900);
-    } catch (e) {}
-  });
-})();
-</script>
 </body>
 </html>
