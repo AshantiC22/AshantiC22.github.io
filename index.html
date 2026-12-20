@@ -129,6 +129,16 @@
   .rules h3 { font-size: 1.75rem; margin-bottom: 0.5rem; }
   .rules p { max-width: 46ch; }
 
+  /* research + learning */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem clamp(1.5rem, 4vw, 3rem); margin-top: 1.75rem; }
+  .steps h3 { font-size: 1.55rem; margin: 0.5rem 0 0.4rem; }
+  .steps p { max-width: 42ch; color: var(--ink-2); }
+  .step-n { display: inline-block; padding: 0.1rem 0.6rem 0.15rem; background: var(--manila); color: var(--manila-ink); font-family: var(--cond); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .note { margin-top: 1.75rem; padding: 1rem 1.3rem 1.1rem; background: var(--panel); border-left: 4px solid var(--stamp); max-width: 66ch; color: var(--ink-2); font-size: 1rem; }
+  .note b { color: var(--ink); font-weight: 600; }
+  .lessons { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 1.75rem; margin: 1.5rem 0 0; padding: 0; }
+  .lessons li { padding: 0.55rem 0; border-top: 1px solid var(--rule); font-size: 1rem; }
+
   /* experience */
   .timeline { list-style: none; margin: 2rem 0 0; padding: 0; }
   .timeline > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.4rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
@@ -160,8 +170,12 @@
     .results { order: -1; border-left: 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.2rem 1.5rem; }
     .results div + div { margin-top: 0; }
   }
+  @media (max-width: 56rem) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 40rem) {
     body { font-size: 1.0625rem; }
+    .lessons li { grid-template-columns: 3rem minmax(0, 1fr); }
     .brand { display: none; }
     .top .wrap { justify-content: flex-start; min-height: 3.5rem; }
     .top ul { gap: 0.1rem 1rem; }
@@ -197,7 +211,8 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#village">Village</a></li>
+        <li><a href="#learning">Learning</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a class="pdf" href="Ashanti_Cocroft_Resume.pdf">Resume<span class="pdf-word">&nbsp;(PDF)</span></a></li>
@@ -227,8 +242,8 @@
         <dl>
           <div><dt>From</dt><dd>Sumrall, Mississippi</dd></div>
           <div><dt>Ship to</dt><dd>Anywhere. Open to relocation and on-site work</dd></div>
-          <div><dt>Built with</dt><dd>Python, SQL, PostgreSQL, FastAPI, Docker, AWS, GitHub Actions</dd></div>
-          <div><dt>Tested</dt><dd>65 automated tests across two back ends</dd></div>
+          <div><dt>Built with</dt><dd>Python, SQL, PostgreSQL, FastAPI, Django, React, Docker, AWS, GitHub Actions</dd></div>
+          <div><dt>Tested</dt><dd>128 automated tests across three back ends and a storefront</dd></div>
           <div><dt>Degree</dt><dd>B.S. Software Engineering, Mississippi State, 2025</dd></div>
         </dl>
         <p class="stamp"><b>Released</b><span>for inspection</span></p>
@@ -239,7 +254,7 @@
   <section class="section" id="projects" aria-labelledby="h-projects">
     <div class="wrap">
       <h2 id="h-projects">Projects</h2>
-      <p class="intro">Three systems I planned, built, and tested myself. Every number here comes straight from the code or the test output, and all of the code is on GitHub.</p>
+      <p class="intro">Four systems I planned, built, and tested myself. Every number here comes straight from the code or the test output, and all of the code is on GitHub.</p>
 
       <article class="sheet" aria-labelledby="p-helpdesk">
         <div class="sheet-head">
@@ -299,6 +314,38 @@
         </div>
       </article>
 
+      <article class="sheet" aria-labelledby="p-filthy">
+        <div class="sheet-head">
+          <h3 id="p-filthy">FILTHY CASUAL</h3>
+          <p class="meta"><span class="status">Working end to end</span><span>Oct 2026 to now</span></p>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-main">
+            <p>A storefront for my clothing brand, where the site is <em>compiled</em> from the approved design instead of rebuilt by hand from a screenshot. The design, the storefront, the API, and the product catalog all come from one source, and the build fails if any of them drift apart.</p>
+            <ul>
+              <li>I wrote the compiler. <code>dc2react.py</code> tokenizes 34 design-canvas components, builds a tree with an explicit stack, and emits React components with scoped CSS, so the shipped page matches the approved design exactly rather than approximately.</li>
+              <li>CI recompiles the canvas, the catalog, and every page from source on each push, then fails the build if the committed output differs by a single byte. The design and the code cannot silently diverge.</li>
+              <li>Money is safe by construction: prices are read from the database and never trusted from the browser, every amount is integer cents, and card details go straight to Stripe.</li>
+              <li>A signature-verified webhook marks an order paid exactly once, using a row lock plus a flag. Stripe retries delivery on purpose, and without that guard a retry would double-charge the customer and double-decrement stock.</li>
+              <li>I proved the algorithms instead of assuming them: one-pass filter counts checked against the naive version on 300 randomly generated catalogs, O(1) business-day arithmetic checked against a day-by-day loop, and closed-form fling physics checked against a step simulation.</li>
+              <li>Accessibility is enforced, not reviewed: CI runs a WCAG contrast check over the design tokens and Django's production deploy checks, so a regression fails the build instead of reaching a human.</li>
+              <li>Every decision is written down — architecture, algorithms with their complexity, a life-cycle log of what broke and how it was fixed, and the reasoning behind each choice.</li>
+            </ul>
+            <p class="built"><b>Built with</b> Python, Django 5.2, PostgreSQL, React 19, React Router 7, Vite 7, Stripe, numpy, gunicorn, WhiteNoise, GitHub Actions</p>
+            <p class="links">
+              <a href="https://ashantic22.github.io/filthy-casual/">See the storefront</a>
+              <a href="https://github.com/AshantiC22/filthy-casual">Read the code</a>
+              <a href="https://github.com/AshantiC22/filthy-casual/tree/main/docs">Read the engineering docs</a>
+            </p>
+          </div>
+          <dl class="results" aria-label="Measured results">
+            <div><dt>63 tests</dt><dd>36 front-end unit tests with no dependencies, plus 27 API tests covering price tampering, sold-out sizes, forged webhook signatures, and rate limits.</dd></div>
+            <div><dt>34 components</dt><dd>Compiled from design canvas to React by the compiler I wrote, on every push.</dd></div>
+            <div><dt>Zero drift</dt><dd>CI rebuilds everything from source and fails on any difference between the design and the shipped code.</dd></div>
+          </dl>
+        </div>
+      </article>
+
       <article class="sheet" aria-labelledby="p-villain">
         <div class="sheet-head">
           <h3 id="p-villain">Villain Culture</h3>
@@ -315,7 +362,6 @@
             </ul>
             <p class="built"><b>Built with</b> React, Node.js, AWS Lambda, API Gateway, DynamoDB, S3, CloudFront, Stripe, GitHub Actions</p>
             <p class="links">
-              <a href="https://vllnculture.com">Visit vllnculture.com</a>
               <a href="https://github.com/AshantiC22/villain-society">Read the code</a>
             </p>
           </div>
@@ -328,6 +374,80 @@
       </article>
 
       <p class="also"><b>Also built:</b> a website for Garner Lumley Electric Supply, a commercial client, plus fixing their domain, DNS, and hosting problems.</p>
+    </div>
+  </section>
+
+  <section class="section" id="village" aria-labelledby="h-village">
+    <div class="wrap">
+      <h2 id="h-village">Village &mdash; research</h2>
+      <p class="intro">A product I'm researching and prototyping, not a shipped system. I'm putting it here because the thinking is the work, and it's the part of engineering that doesn't show up in a repo.</p>
+
+      <article class="sheet" aria-labelledby="v-def">
+        <div class="sheet-head">
+          <h3 id="v-def">Show the work. Get reviewed by people in the field.</h3>
+          <p class="meta"><span class="status">Research and design</span><span>Oct 2026 to now</span></p>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-main">
+            <p><b>The definition:</b> Village helps early-career people with no network show what they can do, through real work that gets reviewed, and connects them with people who can act on it. Free for members; employers and institutions fund it.</p>
+            <p class="built" style="margin-top:1rem"><b>Where the problem came from</b> &mdash; I'm the user. I graduated with a software engineering degree and no industry network, and I've spent months reading early-career postings on LinkedIn and Indeed to understand how that hiring actually works. The pattern I keep hitting: take-home tests ask for unpaid work and promise nothing, and a finished portfolio piece shows the result but never shows whether you can take feedback and improve.</p>
+            <ul>
+              <li><b>What's broken:</b> a candidate with no network has no way to prove judgment. A repo shows the final state. It doesn't show what a reviewer told you, or what you did about it.</li>
+              <li><b>The bet:</b> employers care more about how someone responds to a correction than about the first draft. So make the correction part of the record, not something that happens privately in a DM.</li>
+              <li><b>What I've built so far:</b> the brand and site design on a canvas, and a React Native prototype where the walking figure in the logo is animated procedurally &mdash; two-bone limbs driven by trigonometry on the UI thread, not a video file.</li>
+            </ul>
+          </div>
+          <dl class="results" aria-label="Status">
+            <div><dt>Not live</dt><dd>Design demo and prototype. No service is running and nobody has signed up.</dd></div>
+            <div><dt>No promises</dt><dd>A job is never guaranteed. An interview is only offered where an employer has committed to one in writing.</dd></div>
+            <div><dt>Free</dt><dd>Members pay nothing. The cost sits with employers and institutions.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <div class="steps">
+        <div>
+          <span class="step-n">Step 1</span>
+          <h3>Challenge</h3>
+          <p>A real problem from the working world, with a written brief and a time limit. Some are set by employers. Each one states what it is and what it is not.</p>
+        </div>
+        <div>
+          <span class="step-n">Step 2</span>
+          <h3>Review</h3>
+          <p>A reviewer scores the work against a published rubric and names at least one specific change. Praise on its own doesn't count as a review.</p>
+        </div>
+        <div>
+          <span class="step-n">Step 3</span>
+          <h3>Proof record</h3>
+          <p>Every submission, review and revision is written into a record the member controls. Employers see how the work changed, not only the final version.</p>
+        </div>
+      </div>
+
+      <p class="note"><b>The part I think matters:</b> employers agree the bar <em>before</em> the work starts. A challenge only counts when the employer has written its interview bar in advance. That's the difference between a take-home test and a route to a job, and it's the constraint the whole design hangs on.</p>
+    </div>
+  </section>
+
+  <section class="section" id="learning" aria-labelledby="h-learning">
+    <div class="wrap">
+      <h2 id="h-learning">Learning in public &mdash; AWS</h2>
+      <p class="intro">I'm working through AWS the way a team would run it, and writing a lesson for each piece as I go. Every lesson builds a real part of the FILTHY CASUAL store, so the coursework and the portfolio project are the same thing.</p>
+
+      <p class="note" style="margin-top:1.5rem"><b>What it's building toward:</b> Route&nbsp;53 to CloudFront, with the React storefront on S3 and <code>/api</code> routed to an Application Load Balancer. Behind it, Django on ECS Fargate across two availability zones, talking to RDS PostgreSQL, with secrets in Secrets Manager and logs and alarms in CloudWatch. Images come from ECR, and GitHub Actions deploys through OIDC so there are no long-lived keys stored anywhere. Clicked through once to understand it, then rebuilt in Terraform.</p>
+
+      <ul class="lessons">
+        <li>Account, cloud basics, budgets and cost guardrails</li>
+        <li>IAM, Identity Center, MFA, least privilege</li>
+        <li>S3 and static hosting</li>
+        <li>CloudFront and ACM certificates</li>
+        <li>VPC, subnets and security groups</li>
+        <li>EC2</li>
+        <li>RDS PostgreSQL</li>
+        <li>Docker images and ECR</li>
+        <li>ECS Fargate and the load balancer</li>
+        <li>Secrets Manager</li>
+      </ul>
+
+      <p class="also" style="margin-top:1.75rem"><b>Ground rules I set first:</b> a billing budget with email alerts before anything was created, every resource tagged to one project, no NAT gateway in the learning setup because it's the classic surprise bill, lab resources torn down the same day, MFA on the root user with no root access keys, and deploys through OIDC roles rather than stored credentials.</p>
     </div>
   </section>
 
@@ -350,6 +470,14 @@
         <div>
           <h3>Plan it on paper first</h3>
           <p>Scope, data model, and decision records come before code, so the reason behind each choice is written down for whoever works on it next.</p>
+        </div>
+        <div>
+          <h3>Prove it, don't claim it</h3>
+          <p>On FILTHY CASUAL I checked my fast filter counts against the slow obvious version on 300 random catalogs, and my O(1) date maths against a day-by-day loop. If I can't show the shortcut agrees with the naive version, I don't trust the shortcut.</p>
+        </div>
+        <div>
+          <h3>Make the build catch me</h3>
+          <p>CI recompiles the design into code on every push and fails if the output drifts by a byte. The same job runs the contrast check and the deploy checks. I'd rather a machine catch my mistake than a reviewer.</p>
         </div>
       </div>
     </div>
@@ -392,11 +520,11 @@
       <h2 id="h-skills">Skills</h2>
       <dl class="skills">
         <div><dt>Languages</dt><dd>Python, SQL, TypeScript, JavaScript, HTML, CSS</dd></div>
-        <div><dt>Back end</dt><dd>FastAPI, Pydantic, SQLAlchemy 2, Alembic, Node.js, REST API design, serverless functions on AWS Lambda</dd></div>
+        <div><dt>Back end</dt><dd>FastAPI, Django 5, Pydantic, SQLAlchemy 2, Alembic, Node.js, REST API design, webhook idempotency, serverless functions on AWS Lambda</dd></div>
         <div><dt>Databases</dt><dd>PostgreSQL 16, schema design, constraints and foreign keys, partial indexes, EXPLAIN ANALYZE, CTEs, window functions, DynamoDB</dd></div>
-        <div><dt>Infrastructure</dt><dd>Docker, multi-stage builds, Docker Compose, GitHub Actions CI/CD, Git, Linux shell, AWS (Lambda, API Gateway, S3, CloudFront, IAM, CloudWatch, Route 53)</dd></div>
-        <div><dt>Testing and security</dt><dd>pytest, test-driven development, isolated test databases, Argon2, secure session cookies, role-based access control, audit logging, Stripe</dd></div>
-        <div><dt>Front end</dt><dd>React, TypeScript, Vite, Tailwind CSS, accessibility</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, multi-stage builds, Docker Compose, GitHub Actions CI/CD, Git, Linux shell, AWS (Lambda, API Gateway, S3, CloudFront, IAM, CloudWatch, Route 53), and currently learning ECS Fargate, RDS, ECR, Secrets Manager, VPC and Terraform</dd></div>
+        <div><dt>Testing and security</dt><dd>pytest, test-driven development, isolated test databases, Argon2, secure session cookies, role-based access control, audit logging, Stripe, signature-verified webhooks, rate limiting</dd></div>
+        <div><dt>Front end</dt><dd>React 19, TypeScript, Vite, React Router, Tailwind CSS, React Native and Expo, SVG animation, WCAG contrast and accessibility</dd></div>
         <div><dt>Systems</dt><dd>TCP/IP, DHCP, DNS, firewalls, ticketing systems, Oracle</dd></div>
       </dl>
     </div>
