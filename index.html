@@ -137,8 +137,7 @@
   .note { margin-top: 1.75rem; padding: 1rem 1.3rem 1.1rem; background: var(--panel); border-left: 4px solid var(--stamp); max-width: 66ch; color: var(--ink-2); font-size: 1rem; }
   .note b { color: var(--ink); font-weight: 600; }
   .lessons { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 1.75rem; margin: 1.5rem 0 0; padding: 0; }
-  .lessons li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.7rem; padding: 0.55rem 0; border-top: 1px solid var(--rule); font-size: 1rem; }
-  .lessons b { font-family: var(--cond); font-weight: 700; font-size: 1.05rem; color: var(--ink-2); }
+  .lessons li { padding: 0.55rem 0; border-top: 1px solid var(--rule); font-size: 1rem; }
 
   /* experience */
   .timeline { list-style: none; margin: 2rem 0 0; padding: 0; }
@@ -436,16 +435,16 @@
       <p class="note" style="margin-top:1.5rem"><b>What it's building toward:</b> Route&nbsp;53 to CloudFront, with the React storefront on S3 and <code>/api</code> routed to an Application Load Balancer. Behind it, Django on ECS Fargate across two availability zones, talking to RDS PostgreSQL, with secrets in Secrets Manager and logs and alarms in CloudWatch. Images come from ECR, and GitHub Actions deploys through OIDC so there are no long-lived keys stored anywhere. Clicked through once to understand it, then rebuilt in Terraform.</p>
 
       <ul class="lessons">
-        <li><b>00</b><span>Account, cloud basics, budgets and cost guardrails</span></li>
-        <li><b>01</b><span>IAM, Identity Center, MFA, least privilege</span></li>
-        <li><b>02</b><span>S3 and static hosting</span></li>
-        <li><b>03</b><span>CloudFront and ACM certificates</span></li>
-        <li><b>05</b><span>VPC, subnets and security groups</span></li>
-        <li><b>06</b><span>EC2</span></li>
-        <li><b>07</b><span>RDS PostgreSQL</span></li>
-        <li><b>08</b><span>Docker images and ECR</span></li>
-        <li><b>09</b><span>ECS Fargate and the load balancer</span></li>
-        <li><b>10</b><span>Secrets Manager</span></li>
+        <li>Account, cloud basics, budgets and cost guardrails</li>
+        <li>IAM, Identity Center, MFA, least privilege</li>
+        <li>S3 and static hosting</li>
+        <li>CloudFront and ACM certificates</li>
+        <li>VPC, subnets and security groups</li>
+        <li>EC2</li>
+        <li>RDS PostgreSQL</li>
+        <li>Docker images and ECR</li>
+        <li>ECS Fargate and the load balancer</li>
+        <li>Secrets Manager</li>
       </ul>
 
       <p class="also" style="margin-top:1.75rem"><b>Ground rules I set first:</b> a billing budget with email alerts before anything was created, every resource tagged to one project, no NAT gateway in the learning setup because it's the classic surprise bill, lab resources torn down the same day, MFA on the root user with no root access keys, and deploys through OIDC roles rather than stored credentials.</p>
