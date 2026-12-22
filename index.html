@@ -138,6 +138,12 @@
   .note b { color: var(--ink); font-weight: 600; }
   .lessons { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 1.75rem; margin: 1.5rem 0 0; padding: 0; }
   .lessons li { padding: 0.55rem 0; border-top: 1px solid var(--rule); font-size: 1rem; }
+  .sheet ul ul { margin-top: 0.35rem; }
+  .lessons .done::before { content: "\2713\00a0"; color: var(--ink-2); }
+  .broke { margin: 1rem 0 0; padding-left: 1.15rem; max-width: 66ch; }
+  .broke li { margin-top: 0.6rem; }
+  .broke b { font-weight: 600; }
+  .learning-sub { font-size: 1.75rem; margin-top: 2.25rem; }
 
   /* experience */
   .timeline { list-style: none; margin: 2rem 0 0; padding: 0; }
@@ -327,11 +333,21 @@
               <li>CI recompiles the canvas, the catalog, and every page from source on each push, then fails the build if the committed output differs by a single byte. The design and the code cannot silently diverge.</li>
               <li>Money is safe by construction: prices are read from the database and never trusted from the browser, every amount is integer cents, and card details go straight to Stripe.</li>
               <li>A signature-verified webhook marks an order paid exactly once, using a row lock plus a flag. Stripe retries delivery on purpose, and without that guard a retry would double-charge the customer and double-decrement stock.</li>
+              <li><b>Running on AWS, built by hand from the command line before I automate any of it:</b>
+                <ul>
+                  <li><b>Storefront:</b> a private, encrypted S3 bucket served worldwide over HTTPS through CloudFront. The bucket is never public; only CloudFront can read it.</li>
+                  <li><b>Network:</b> my own VPC across two availability zones. Security groups are chained so the internet reaches the load balancer, the load balancer reaches the API, and only the API reaches the database.</li>
+                  <li><b>Database:</b> PostgreSQL 18 on RDS in private subnets, encrypted, with the password generated and held by Secrets Manager. I proved from home that it can't be reached from the internet.</li>
+                  <li><b>Containers:</b> the API ships as a non-root Docker image in a private ECR repo with scan on push. The first scan flagged 17 high-severity CVEs in the base image; patching OS packages at build time cut that to 5.</li>
+                  <li><b>Running it:</b> the API runs on ECS Fargate behind an Application Load Balancer, with health checks and CloudWatch logs. ECS injects the secrets at start, so none live in the code.</li>
+                  <li><b>Access:</b> short-lived credentials and least-privilege IAM roles. No long-lived access keys and no SSH.</li>
+                </ul>
+              </li>
               <li>I proved the algorithms instead of assuming them: one-pass filter counts checked against the naive version on 300 randomly generated catalogs, O(1) business-day arithmetic checked against a day-by-day loop, and closed-form fling physics checked against a step simulation.</li>
               <li>Accessibility is enforced, not reviewed: CI runs a WCAG contrast check over the design tokens and Django's production deploy checks, so a regression fails the build instead of reaching a human.</li>
               <li>Every decision is written down — architecture, algorithms with their complexity, a life-cycle log of what broke and how it was fixed, and the reasoning behind each choice.</li>
             </ul>
-            <p class="built"><b>Built with</b> Python, Django 5.2, PostgreSQL, React 19, React Router 7, Vite 7, Stripe, numpy, gunicorn, WhiteNoise, GitHub Actions</p>
+            <p class="built"><b>Built with</b> Python, Django 5.2, PostgreSQL, React 19, React Router 7, Vite 7, Stripe, numpy, gunicorn, WhiteNoise, Docker, GitHub Actions, AWS (S3, CloudFront, VPC, RDS, ECR, ECS Fargate, Elastic Load Balancing, Secrets Manager, IAM, CloudWatch)</p>
             <p class="links">
               <a href="https://ashantic22.github.io/filthy-casual/">See the storefront</a>
               <a href="https://github.com/AshantiC22/filthy-casual">Read the code</a>
@@ -342,6 +358,7 @@
             <div><dt>63 tests</dt><dd>36 front-end unit tests with no dependencies, plus 27 API tests covering price tampering, sold-out sizes, forged webhook signatures, and rate limits.</dd></div>
             <div><dt>34 components</dt><dd>Compiled from design canvas to React by the compiler I wrote, on every push.</dd></div>
             <div><dt>Zero drift</dt><dd>CI rebuilds everything from source and fails on any difference between the design and the shipped code.</dd></div>
+            <div><dt>48 seconds</dt><dd>I killed the running API task on purpose. ECS replaced it and the site was serving again in 48 seconds.</dd></div>
           </dl>
         </div>
       </article>
@@ -435,16 +452,27 @@
       <p class="note" style="margin-top:1.5rem"><b>What it's building toward:</b> Route&nbsp;53 to CloudFront, with the React storefront on S3 and <code>/api</code> routed to an Application Load Balancer. Behind it, Django on ECS Fargate across two availability zones, talking to RDS PostgreSQL, with secrets in Secrets Manager and logs and alarms in CloudWatch. Images come from ECR, and GitHub Actions deploys through OIDC so there are no long-lived keys stored anywhere. Clicked through once to understand it, then rebuilt in Terraform.</p>
 
       <ul class="lessons">
-        <li>Account, cloud basics, budgets and cost guardrails</li>
-        <li>IAM, Identity Center, MFA, least privilege</li>
-        <li>S3 and static hosting</li>
-        <li>CloudFront and ACM certificates</li>
-        <li>VPC, subnets and security groups</li>
-        <li>EC2</li>
-        <li>RDS PostgreSQL</li>
-        <li>Docker images and ECR</li>
-        <li>ECS Fargate and the load balancer</li>
-        <li>Secrets Manager</li>
+        <li class="done">Account, cloud basics, budgets and cost guardrails</li>
+        <li class="done">IAM, Identity Center, MFA, least privilege</li>
+        <li class="done">S3 and static hosting</li>
+        <li class="done">CloudFront and ACM certificates</li>
+        <li class="done">VPC, subnets and security groups</li>
+        <li class="done">EC2</li>
+        <li class="done">RDS PostgreSQL</li>
+        <li class="done">Docker images and ECR</li>
+        <li class="done">ECS Fargate and the load balancer</li>
+        <li>Secrets Manager <i>(in progress)</i></li>
+        <li>Terraform <i>(next)</i></li>
+        <li>CI/CD with GitHub Actions and OIDC <i>(next)</i></li>
+      </ul>
+
+      <h3 class="learning-sub">What broke, and how I fixed it</h3>
+      <p class="intro">Every lesson ends with a table of what went wrong. A few favorites:</p>
+      <ul class="broke">
+        <li><b>Two servers when I expected one.</b> I'd pasted a launch command twice. I found both by their tag, removed the extra, and learned that EC2 launches aren't idempotent unless you send a client token.</li>
+        <li><b>"Unable to locate credentials."</b> I assumed my login had expired. The real cause was an empty <code>AWS_PROFILE</code> variable in a new terminal.</li>
+        <li><b>A secret in my boot log.</b> My server's startup script printed a metadata token because it ran with <code>set -x</code>. I turned tracing off around those lines.</li>
+        <li><b>17 high-severity CVEs on the first image scan.</b> They came from the base image's OS packages, so I patched them at build time and got it down to 5.</li>
       </ul>
 
       <p class="also" style="margin-top:1.75rem"><b>Ground rules I set first:</b> a billing budget with email alerts before anything was created, every resource tagged to one project, no NAT gateway in the learning setup because it's the classic surprise bill, lab resources torn down the same day, MFA on the root user with no root access keys, and deploys through OIDC roles rather than stored credentials.</p>
@@ -521,8 +549,8 @@
       <dl class="skills">
         <div><dt>Languages</dt><dd>Python, SQL, TypeScript, JavaScript, HTML, CSS</dd></div>
         <div><dt>Back end</dt><dd>FastAPI, Django 5, Pydantic, SQLAlchemy 2, Alembic, Node.js, REST API design, webhook idempotency, serverless functions on AWS Lambda</dd></div>
-        <div><dt>Databases</dt><dd>PostgreSQL 16, schema design, constraints and foreign keys, partial indexes, EXPLAIN ANALYZE, CTEs, window functions, DynamoDB</dd></div>
-        <div><dt>Infrastructure</dt><dd>Docker, multi-stage builds, Docker Compose, GitHub Actions CI/CD, Git, Linux shell, AWS (Lambda, API Gateway, S3, CloudFront, IAM, CloudWatch, Route 53), and currently learning ECS Fargate, RDS, ECR, Secrets Manager, VPC and Terraform</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL 16 and 18 (RDS), schema design, constraints and foreign keys, partial indexes, EXPLAIN ANALYZE, CTEs, window functions, DynamoDB</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, multi-stage builds, Docker Compose, GitHub Actions CI/CD, Git, Linux shell, AWS (IAM, STS, S3, CloudFront, VPC, EC2, RDS, ECR, ECS Fargate, Elastic Load Balancing, Secrets Manager, Systems Manager, CloudWatch, Lambda, API Gateway, Route 53), AWS CLI, and currently learning Terraform</dd></div>
         <div><dt>Testing and security</dt><dd>pytest, test-driven development, isolated test databases, Argon2, secure session cookies, role-based access control, audit logging, Stripe, signature-verified webhooks, rate limiting</dd></div>
         <div><dt>Front end</dt><dd>React 19, TypeScript, Vite, React Router, Tailwind CSS, React Native and Expo, SVG animation, WCAG contrast and accessibility</dd></div>
         <div><dt>Systems</dt><dd>TCP/IP, DHCP, DNS, firewalls, ticketing systems, Oracle</dd></div>
